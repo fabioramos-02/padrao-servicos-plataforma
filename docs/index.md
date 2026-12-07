@@ -13,7 +13,7 @@ construído: o **X-Forms** (o órgão monta na tela) e o **Orquestrador** (a TI 
 
 ```mermaid
 flowchart LR
-    A[Órgão pede o serviço] --> B[SETDIG aprova e prioriza]
+    A[Órgão pede o serviço<br/>por chamado no GLPI] --> B[SETDIG aprova e prioriza]
     B --> C[Órgão constrói<br/>X-Forms ou Orquestrador]
     C --> D[Confere o checklist]
     D --> E[Homologa com a SETDIG]
@@ -37,6 +37,7 @@ E o formulário segue o [padrão de formulário](formulario.md).
 
 ## Por onde começar
 
+- Vai pedir um serviço novo? Comece por [Como pedir um serviço](pedido.md).
 - Vai montar no **X-Forms**? Leia [X-Forms](xforms.md).
 - Vai programar no **Orquestrador**? Leia [Orquestrador](orquestrador.md).
 - Qual componente usar? Veja [Componentes do formulário](componentes.md).

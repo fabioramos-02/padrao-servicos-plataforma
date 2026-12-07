@@ -57,6 +57,7 @@ nav:
   - Início:
       - O padrão em uma tela: index.md
       - "Resumo visual (apresentação)": https://fabioramos-02.github.io/padrao-servicos-plataforma/apresentacao/
+  - Como pedir um serviço: pedido.md
   - Checklist do serviço: checklist.md
   - Formulário:
       - Padrão de formulário: formulario.md

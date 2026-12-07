@@ -6,7 +6,8 @@ vista de quem vai usar.
 ## Como pedir
 
 1. Confira o [checklist](checklist.md) e justifique cada **não**.
-2. Peça a homologação à SGD (Superintendência de Governo Digital), mandando:
+2. Peça a homologação à SGD (Superintendência de Governo Digital) **no mesmo chamado do pedido**
+   ([Como pedir um serviço](pedido.md)), mandando:
     - o link do serviço no ambiente de homologação;
     - o checklist preenchido;
     - a carta de serviço em rascunho.
