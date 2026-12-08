@@ -34,6 +34,7 @@ theme:
 
 extra_css:
   - assets/css/segov.css
+  - assets/css/liberacao.css
 
 extra:
   generator: false

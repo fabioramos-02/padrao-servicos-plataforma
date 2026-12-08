@@ -1,0 +1,40 @@
+/* Página "Liberação de módulo": camadas, números e grade de situação por módulo */
+.lib { --lib-ok: var(--segov-primary, #004f9f); --lib-no: #c1121f; --lib-line: var(--md-default-fg-color--lightest); }
+[data-md-color-scheme="slate"] .lib { --lib-ok: #5a9fe0; --lib-no: #ff5a63; }
+
+.lib-camadas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--lib-line); margin: 1em 0 1.5em; }
+.lib-camadas > div { padding: .8em 1em; border-right: 1px solid var(--lib-line); font-size: .78rem; color: var(--md-default-fg-color--light); }
+.lib-camadas > div:last-child { border-right: 0; }
+.lib-camadas b { display: block; color: var(--md-default-fg-color); font-size: .85rem; margin-bottom: .2em; }
+
+.lib-kpis { display: flex; flex-wrap: wrap; gap: .6em 2.4em; margin: .5em 0 1.2em; }
+.lib-kpis div { font-size: .75rem; color: var(--md-default-fg-color--light); }
+.lib-kpis b { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--md-default-fg-color); font-variant-numeric: tabular-nums; }
+.lib-kpis .ok b { color: var(--lib-ok); }
+.lib-kpis .no b { color: var(--lib-no); }
+
+.md-typeset table.lib-grade { display: table; width: 100%; font-size: .72rem; border-top: 2px solid var(--md-default-fg-color); }
+.md-typeset table.lib-grade th { vertical-align: bottom; }
+.md-typeset table.lib-grade th small { display: block; font-weight: 400; color: var(--md-default-fg-color--light); }
+.md-typeset table.lib-grade td { vertical-align: top; }
+.md-typeset table.lib-grade td:first-child { font-weight: 700; white-space: nowrap; }
+.md-typeset table.lib-grade td:last-child { font-weight: 600; min-width: 7em; }
+.md-typeset table.lib-grade th, .md-typeset table.lib-grade td { text-align: left; }
+.lib-c { position: relative; padding-left: 1.7em; color: var(--md-default-fg-color--light); }
+.lib-c > .lib-d { position: absolute; left: 0; top: .15em; margin: 0; }
+.lib-c > .lib-d.na { top: .6em; }
+.lib-d { display: inline-block; flex: none; width: 1.1em; height: 1.1em; border-radius: 50%; box-sizing: border-box; }
+.lib-d.ok { background: var(--lib-ok); }
+.lib-d.pa { border: 2px solid var(--lib-ok); background: linear-gradient(90deg, transparent 50%, var(--lib-ok) 50%); }
+.lib-d.no { border: 2px solid var(--lib-no); }
+.lib-d.na { border-radius: 0; height: 2px; background: var(--md-default-fg-color--lighter); }
+
+.lib-legenda { display: flex; flex-wrap: wrap; gap: .4em 1.4em; font-size: .72rem; color: var(--md-default-fg-color--light); margin-top: .6em; }
+.lib-legenda span { display: inline-flex; gap: .45em; align-items: center; }
+
+@media screen and (max-width: 44.9375em) {
+  .lib-camadas { grid-template-columns: minmax(0, 1fr); }
+  .lib-camadas > div { border-right: 0; border-bottom: 1px solid var(--lib-line); }
+  .lib-camadas > div:last-child { border-bottom: 0; }
+  .md-typeset table.lib-grade td:first-child { white-space: normal; }
+}
