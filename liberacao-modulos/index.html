@@ -689,45 +689,36 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-tres-camadas" class="md-nav__link">
+  <a href="#1-os-modulos-da-plataforma" class="md-nav__link">
     <span class="md-ellipsis">
-      1. Três camadas
+      1. Os módulos da plataforma
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-fluxo" class="md-nav__link">
+  <a href="#2-como-funciona-a-liberacao" class="md-nav__link">
     <span class="md-ellipsis">
-      2. Fluxo
+      2. Como funciona a liberação
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-situacao-por-modulo" class="md-nav__link">
+  <a href="#3-a-jornada-do-servidor" class="md-nav__link">
     <span class="md-ellipsis">
-      3. Situação por módulo
+      3. A jornada do servidor
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-o-que-falta-e-com-quem" class="md-nav__link">
+  <a href="#4-o-que-pedir-em-cada-modulo" class="md-nav__link">
     <span class="md-ellipsis">
-      4. O que falta e com quem
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-como-a-liberacao-vai-ser-automatizada" class="md-nav__link">
-    <span class="md-ellipsis">
-      5. Como a liberação vai ser automatizada
+      4. O que pedir em cada módulo
     </span>
   </a>
   
@@ -927,45 +918,36 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-tres-camadas" class="md-nav__link">
+  <a href="#1-os-modulos-da-plataforma" class="md-nav__link">
     <span class="md-ellipsis">
-      1. Três camadas
+      1. Os módulos da plataforma
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-fluxo" class="md-nav__link">
+  <a href="#2-como-funciona-a-liberacao" class="md-nav__link">
     <span class="md-ellipsis">
-      2. Fluxo
+      2. Como funciona a liberação
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-situacao-por-modulo" class="md-nav__link">
+  <a href="#3-a-jornada-do-servidor" class="md-nav__link">
     <span class="md-ellipsis">
-      3. Situação por módulo
+      3. A jornada do servidor
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-o-que-falta-e-com-quem" class="md-nav__link">
+  <a href="#4-o-que-pedir-em-cada-modulo" class="md-nav__link">
     <span class="md-ellipsis">
-      4. O que falta e com quem
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-como-a-liberacao-vai-ser-automatizada" class="md-nav__link">
-    <span class="md-ellipsis">
-      5. Como a liberação vai ser automatizada
+      4. O que pedir em cada módulo
     </span>
   </a>
   
@@ -987,117 +969,102 @@
 
 
 <h1 id="liberacao-de-modulo-da-plataforma">Liberação de módulo da plataforma<a class="headerlink" href="#liberacao-de-modulo-da-plataforma" title="Permanent link">&para;</a></h1>
-<p>Como um servidor de órgão passa a usar um módulo da plataforma (X-Forms, X-Flows, CMS, Orquestrador e outros), o
-que já está escrito e o que ainda falta. Levantamento de 08/12/2026.</p>
+<p>Quais módulos a Plataforma de Governo Digital (PGD) tem, como um servidor de órgão ganha acesso a eles e o caminho do
+pedido até o primeiro uso.</p>
 <div class="admonition tip">
 <p class="admonition-title">Quer ver em slides?</p>
 <p><a href="../apresentacao/liberacao/" target="_blank">Abra a apresentação da liberação de módulo</a>.</p>
 </div>
-<h2 id="1-tres-camadas">1. Três camadas<a class="headerlink" href="#1-tres-camadas" title="Permanent link">&para;</a></h2>
+<h2 id="1-os-modulos-da-plataforma">1. Os módulos da plataforma<a class="headerlink" href="#1-os-modulos-da-plataforma" title="Permanent link">&para;</a></h2>
+<p>A plataforma tem cinco camadas. Cada módulo serve a um público: o <strong>cidadão</strong>, o <strong>servidor do órgão</strong> (precisa de
+liberação) ou a <strong>plataforma</strong> (só a X-VIA e a SETDIG mexem).</p>
+<div class="lib lib-mapa">
+<div class="lib-camada"><h4>Acesso do cidadão</h4>
+<div class="lib-mod cid"><b>Portal</b>Porta única dos serviços: carta de serviço e link para o serviço.<i>Cidadão</i></div>
+<div class="lib-mod cid"><b>Minha Área</b>Área logada do cidadão.<i>Cidadão</i></div>
+<div class="lib-mod cid"><b>Serviços (app e portal)</b>Os serviços digitais publicados.<i>Cidadão</i></div>
+<div class="lib-mod srv"><b>CMS</b>Onde o órgão escreve e envia as cartas de serviço.<i>Servidor do órgão</i></div>
+</div>
+<div class="lib-camada"><h4>Login único</h4>
+<div class="lib-mod plt"><b>SmartPass</b>Login de cidadãos e servidores. Também dá login aos sistemas dos órgãos.<i>Plataforma</i></div>
+</div>
+<div class="lib-camada"><h4>Construir serviço</h4>
+<div class="lib-mod srv"><b>X-Forms</b>Monta o formulário do serviço, sem programar.<i>Servidor do órgão</i></div>
+<div class="lib-mod srv"><b>X-Flows</b>Monta o caminho de análise do pedido dentro do órgão.<i>Servidor do órgão</i></div>
+<div class="lib-mod srv"><b>Orquestrador</b>Cria o repositório do serviço com tela e regra própria.<i>Dev do órgão</i></div>
+<div class="lib-mod srv"><b>Design System</b>Componentes visuais do Governo de MS.<i>Dev do órgão</i></div>
+</div>
+<div class="lib-camada"><h4>Troca de dados</h4>
+<div class="lib-mod plt"><b>Servidor Seguro</b>Troca de dados segura entre órgãos.<i>Plataforma</i></div>
+<div class="lib-mod plt"><b>Integrações</b>Ligação com os sistemas e bases do Estado.<i>Plataforma</i></div>
+</div>
+<div class="lib-camada"><h4>Inteligência artificial</h4>
+<div class="lib-mod srv"><b>X-Agents</b>Agentes de IA para atender e orientar.<i>Servidor do órgão</i></div>
+</div>
+</div>
+
+<h2 id="2-como-funciona-a-liberacao">2. Como funciona a liberação<a class="headerlink" href="#2-como-funciona-a-liberacao" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Regra do SmartPass</p>
+<p>O acesso chega pelo <strong>grupo</strong>, nunca atribuído direto no usuário. Quem entra num grupo precisa <strong>sair e entrar de
+novo</strong> no portal para o acesso novo valer.</p>
+</div>
 <p>Liberar um módulo tem até três camadas:</p>
 <div class="lib lib-camadas">
 <div><b>1. Habilitar o órgão</b>Uma vez por módulo. Ex.: criar o projeto da secretaria no X-Flows ou o subgrupo do órgão no GitLab.</div>
-<div><b>2. Pessoa no SmartPass</b>A cada servidor. Deixa entrar no módulo, pelo grupo. Ex.: grupo <code>/portal/xforms-designer/editor</code>.</div>
-<div><b>3. Pessoa no módulo</b>A cada servidor. Diz o que ela pode fazer lá dentro. Ex.: Editor no projeto do X-Flows; Coordenador no CMS.</div>
+<div><b>2. Pessoa no SmartPass</b>A cada servidor. Deixa <strong>entrar</strong> no módulo, pelo grupo. Ex.: grupo <code>/portal/xforms-designer/editor</code>.</div>
+<div><b>3. Pessoa no módulo</b>A cada servidor. Diz o que ela <strong>pode fazer</strong> lá dentro. Ex.: Editor no projeto do X-Flows; Coordenador no CMS.</div>
 </div>
 
-<p>A camada 2 deixa a pessoa <strong>entrar</strong> no módulo. A camada 3 diz o que ela <strong>pode fazer</strong> lá dentro. Quem fica só com a
-camada 2 vê o módulo vazio ou "Acesso restrito".</p>
-<div class="admonition warning">
-<p class="admonition-title">Regra do SmartPass</p>
-<p>O papel chega pelo <strong>grupo</strong>, nunca atribuído direto no usuário. Quem entra num grupo precisa <strong>sair e entrar de
-novo</strong> no portal para o papel novo valer.</p>
+<p>Quem fica só com a camada 2 vê o módulo vazio ou "Acesso restrito".</p>
+<h2 id="3-a-jornada-do-servidor">3. A jornada do servidor<a class="headerlink" href="#3-a-jornada-do-servidor" title="Permanent link">&para;</a></h2>
+<ol class="lib lib-jornada">
+<li><b>Pede o acesso</b>Por e-mail à SGD ou por chamado no GLPI, com nome, CPF, órgão, módulo e perfil.</li>
+<li><b>A SETDIG confere</b>Módulo, perfil e se o órgão já usa o módulo. Se não usa, habilita o órgão uma vez.</li>
+<li><b>Entra no grupo</b>A SETDIG põe a pessoa no grupo do módulo no SmartPass.</li>
+<li><b>Recebe o papel</b>Dentro do módulo, a pessoa ganha o papel pedido.</li>
+<li><b>Sai e entra de novo</b>O servidor é avisado, sai do portal, entra de novo e abre o módulo.</li>
+<li class="fim"><b>Trabalha</b>Pronto. Se aparecer "Acesso restrito", avise a SETDIG.</li>
+</ol>
+
+<div class="admonition note">
+<p class="admonition-title">Canal do pedido</p>
+<p>E-mail à SGD ou chamado no GLPI é a <strong>proposta</strong> da SETDIG e ainda está em aprovação.</p>
 </div>
-<h2 id="2-fluxo">2. Fluxo<a class="headerlink" href="#2-fluxo" title="Permanent link">&para;</a></h2>
 <p>Clique na figura para ampliar.</p>
-<p><a href="../assets/liberacao-modulo.svg" target="_blank"><img alt="Fluxo de liberação de módulo: pedido do órgão, conferência na matriz pela SETDIG, habilitação do órgão pela X-VIA quando falta, grupo no SmartPass, papel no módulo e teste de entrada" src="../assets/liberacao-modulo.svg" /></a></p>
+<p><a href="../assets/liberacao-modulo.svg" target="_blank"><img alt="Jornada da liberação: o servidor pede por e-mail ou GLPI, a SETDIG confere, a X-VIA habilita o órgão quando falta, a SETDIG põe a pessoa no grupo do SmartPass e dá o papel no módulo, o servidor sai, entra de novo e abre o módulo" src="../assets/liberacao-modulo.svg" /></a></p>
 <p>Arquivo editável: <a href="../assets/liberacao-modulo.bpmn">liberacao-modulo.bpmn</a> (abre no <a href="https://demo.bpmn.io/">bpmn.io</a>).</p>
-<p>Quem faz cada passo depende do módulo: veja a matriz abaixo.</p>
-<h2 id="3-situacao-por-modulo">3. Situação por módulo<a class="headerlink" href="#3-situacao-por-modulo" title="Permanent link">&para;</a></h2>
-<p><strong>Só 3 de 9 módulos têm a liberação escrita de ponta a ponta.</strong> Portal, Minha Área e Serviços ficam fora: são
-públicos, o cidadão cria a própria conta.</p>
-<div class="lib lib-kpis">
-<div class="ok"><b>9</b>passos mapeados</div>
-<div><b>3</b>parciais</div>
-<div class="no"><b>11</b>faltando ou não confirmados</div>
-</div>
-
-<div class="lib">
-<table class="lib-grade">
-<thead><tr><th>Módulo</th><th>1. Habilitar o órgão<small>uma vez</small></th><th>2. Pessoa no SmartPass<small>a cada servidor</small></th><th>3. Pessoa no módulo<small>a cada servidor</small></th><th>Quem resolve</th></tr></thead>
-<tbody>
-<tr><td>X-Forms</td><td><div class="lib-c"><span class="lib-d no" title="Falta"></span>Não separa por órgão (em desenvolvimento).</div></td><td><div class="lib-c"><span class="lib-d ok" title="Mapeado"></span>Grupo <code>admin</code> ou <code>editor</code> do Designer.</div></td><td><div class="lib-c"><span class="lib-d ok" title="Mapeado"></span>O papel chega pelo grupo.</div></td><td>SGD</td></tr>
-<tr><td>X-Flows</td><td><div class="lib-c"><span class="lib-d ok" title="Mapeado"></span>Um projeto por secretaria, criado por API.</div></td><td><div class="lib-c"><span class="lib-d pa" title="Parcial"></span>Role <code>xflows-user</code> direto no usuário; falta o grupo.</div></td><td><div class="lib-c"><span class="lib-d ok" title="Mapeado"></span>Admin, Editor ou Viewer no projeto.</div></td><td>SGD</td></tr>
-<tr><td>CMS</td><td><div class="lib-c"><span class="lib-d pa" title="Parcial"></span>Quem vincula a pessoa ao órgão não está escrito.</div></td><td><div class="lib-c"><span class="lib-d no" title="Falta"></span>Role <code>cms-user</code> direto; falta o grupo.</div></td><td><div class="lib-c"><span class="lib-d pa" title="Parcial"></span>Funções mapeadas (Coordenador, Gerente…); passo não escrito.</div></td><td>SGD</td></tr>
-<tr><td>X-Agents</td><td><div class="lib-c"><span class="lib-d no" title="Falta"></span>Não confirmado se há espaço por órgão.</div></td><td><div class="lib-c"><span class="lib-d no" title="Falta"></span>Role <code>xagents-user</code> direto; falta o grupo.</div></td><td><div class="lib-c"><span class="lib-d no" title="Falta"></span>Não confirmado.</div></td><td>SGD</td></tr>
-<tr><td>Orquestrador</td><td><div class="lib-c"><span class="lib-d ok" title="Mapeado"></span>Subgrupo <code>XVIA/orgaos/&lt;sigla&gt;</code> no GitLab.</div></td><td><div class="lib-c"><span class="lib-d na" title="Não se aplica"></span>Login do GitLab, pela carta de serviço.</div></td><td><div class="lib-c"><span class="lib-d ok" title="Mapeado"></span>Developer no subgrupo.</div></td><td>—</td></tr>
-<tr><td>Design System</td><td><div class="lib-c"><span class="lib-d ok" title="Mapeado"></span>Token de leitura já no template.</div></td><td><div class="lib-c"><span class="lib-d na" title="Não se aplica"></span>Coberto pelo GitLab.</div></td><td><div class="lib-c"><span class="lib-d na" title="Não se aplica"></span>Não se aplica.</div></td><td>—</td></tr>
-<tr><td>SmartPass (sistema do órgão)</td><td><div class="lib-c"><span class="lib-d ok" title="Mapeado"></span>Client novo do sistema do órgão.</div></td><td><div class="lib-c"><span class="lib-d ok" title="Mapeado"></span>Só os admins do realm.</div></td><td><div class="lib-c"><span class="lib-d na" title="Não se aplica"></span>Não se aplica.</div></td><td>—</td></tr>
-<tr><td>Servidor Seguro</td><td><div class="lib-c"><span class="lib-d no" title="Falta"></span>Nada escrito.</div></td><td><div class="lib-c"><span class="lib-d no" title="Falta"></span>Falta.</div></td><td><div class="lib-c"><span class="lib-d no" title="Falta"></span>Falta.</div></td><td>X-VIA</td></tr>
-<tr><td>Integrações</td><td><div class="lib-c"><span class="lib-d no" title="Falta"></span>Nada escrito.</div></td><td><div class="lib-c"><span class="lib-d no" title="Falta"></span>Falta.</div></td><td><div class="lib-c"><span class="lib-d no" title="Falta"></span>Falta.</div></td><td>X-VIA</td></tr>
-</tbody>
-</table>
-<div class="lib-legenda"><span><span class="lib-d ok"></span>Mapeado</span><span><span class="lib-d pa"></span>Parcial</span><span><span class="lib-d no"></span>Falta</span><span><span class="lib-d na"></span>Não se aplica</span></div>
-</div>
-
-<p>Detalhe do Orquestrador e do Design System: <a href="../governanca/">Governança</a>.</p>
-<h2 id="4-o-que-falta-e-com-quem">4. O que falta e com quem<a class="headerlink" href="#4-o-que-falta-e-com-quem" title="Permanent link">&para;</a></h2>
+<h2 id="4-o-que-pedir-em-cada-modulo">4. O que pedir em cada módulo<a class="headerlink" href="#4-o-que-pedir-em-cada-modulo" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Lacuna</th>
-<th>Com quem</th>
+<th>Módulo</th>
+<th>Perfis que dá para pedir</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Grupo no SmartPass para X-Flows, CMS e X-Agents (hoje a role vai direto no usuário)</td>
-<td>SGD (SETDIG)</td>
+<td>X-Forms</td>
+<td><strong>Administrador</strong> (publica, aprova, exclui, baixa respostas) ou <strong>Editor</strong> (cria e propõe em rascunho)</td>
 </tr>
 <tr>
-<td>Separar o X-Forms por órgão</td>
-<td>SGD (SETDIG)</td>
+<td>X-Flows</td>
+<td><strong>Admin</strong>, <strong>Editor</strong> ou <strong>Viewer</strong> no projeto da secretaria</td>
 </tr>
 <tr>
-<td>Separar os papéis por projeto no X-Flows</td>
-<td>SGD (SETDIG)</td>
+<td>CMS (carta de serviço)</td>
+<td><strong>Coordenador</strong> (escreve as cartas) ou <strong>Gerente</strong> (responde pelas cartas do órgão e envia)</td>
 </tr>
 <tr>
-<td>CMS: quem vincula o Coordenador e o Gerente ao órgão, e em que tela</td>
-<td>SGD (SETDIG)</td>
+<td>Orquestrador e Design System</td>
+<td>Acesso pelo GitLab, pela carta de serviço. Veja <a href="../governanca/">Governança</a></td>
 </tr>
 <tr>
-<td>X-Agents: há um espaço por órgão? quem cria?</td>
-<td>SGD (SETDIG)</td>
-</tr>
-<tr>
-<td>Servidor Seguro e Integrações: alguém do órgão recebe acesso?</td>
-<td>X-VIA</td>
+<td>X-Agents e outros</td>
+<td>Fale com a SETDIG</td>
 </tr>
 </tbody>
 </table>
-<h2 id="5-como-a-liberacao-vai-ser-automatizada">5. Como a liberação vai ser automatizada<a class="headerlink" href="#5-como-a-liberacao-vai-ser-automatizada" title="Permanent link">&para;</a></h2>
-<p>A SGD vai automatizar a liberação. Um pedido vira um arquivo; a ferramenta mostra o que vai mudar, grava com o ok
-da SGD e confere que a pessoa entra. O mesmo pedido roda em desenvolvimento, homologação ou produção: só troca o
-ambiente.</p>
-<pre class="mermaid"><code>flowchart LR
-  P[Pedido: órgão, módulo,&lt;br/&gt;pessoas e perfil] --&gt; PL[Planejar: mostra&lt;br/&gt;o que vai mudar]
-  A[Ambiente:&lt;br/&gt;dev, hom ou prod] --&gt; PL
-  PL --&gt;|ok da SGD| AP[Aplicar: grava&lt;br/&gt;só o que falta]
-  AP --&gt; V[Verificar: o papel&lt;br/&gt;chega no login?]</code></pre>
-<ul>
-<li><strong>Sempre pelo grupo</strong> no SmartPass; nunca papel direto no usuário.</li>
-<li><strong>Rodar de novo não duplica:</strong> quem já tem acesso fica como está.</li>
-<li><strong>Tirar o acesso</strong> usa o mesmo pedido, quando a pessoa sai do órgão.</li>
-<li><strong>Sem senha no código:</strong> cada ambiente tem a própria conta de serviço, com o mínimo de permissão.</li>
-</ul>
-<p>Ordem: X-Forms (SmartPass), depois X-Flows (projeto e membros, já testado em desenvolvimento), depois CMS e X-Agents,
-quando as camadas estiverem mapeadas.</p>
-<div class="admonition note">
-<p class="admonition-title">Fonte</p>
-<p>A matriz completa, com a fonte de cada célula, fica na base de conhecimento da SGD
-(nota "Dar acesso a um módulo pelo SmartPass"). Esta página resume.</p>
-</div>
 
 
 

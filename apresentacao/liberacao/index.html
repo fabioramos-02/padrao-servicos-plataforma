@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liberação de módulo da plataforma</title>
-<meta name="description" content="Liberação de módulo da plataforma em três camadas, situação por módulo e plano de automação — SETDIG/SGD">
+<meta name="description" content="Os módulos da Plataforma de Governo Digital de MS, como funciona a liberação e a jornada do servidor do órgão — SETDIG/SGD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
@@ -20,7 +20,7 @@
     --ds-primary: #004f9f; --ds-primary-escuro: #001020; --ds-primary-claro: #e6eef7;
     --ds-golden: #ffd500; --ds-verde: #007f31; --ds-verde-claro: #e8f4ec;
     --ds-vermelho: #da1e28; --ds-vermelho-claro: #fdeced;
-    --ds-texto: #1d1d1b; --ds-texto-2: #565654; --ds-borda: #d5d5d5; --ds-fundo: #f9f9f9;
+    --ds-texto: #1d1d1b; --ds-texto-2: #565654; --ds-borda: #d5d5d5; --ds-fundo: #f9f9f9; --ds-cinza: #8a8a88;
   }
   body, .reveal-viewport { background: var(--ds-fundo); font-family: var(--ds-font-family-body); }
   .reveal-viewport { background-image: radial-gradient(circle at 1px 1px, #dfe5ec 1px, transparent 0); background-size: 24px 24px; }
@@ -40,17 +40,35 @@
   .frase { font: 700 1.9em/1.15 var(--ds-font-family-heading); color: var(--ds-primary-escuro); }
   .nota { margin-top: 22px; font-size: .6em; color: var(--ds-texto-2); }
   .nota b { color: var(--ds-primary); }
-
   .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .cartao { background: #fff; border: 1px solid var(--ds-borda); border-left: 10px solid var(--ds-primary); border-radius: 12px; padding: 26px 30px; font-size: .8em; line-height: 1.4; box-shadow: 0 2px 4px rgba(29,29,27,.06); }
+  .cartao { background: #fff; border: 1px solid var(--ds-borda); border-left: 10px solid var(--ds-primary); border-radius: 12px; padding: 24px 28px; font-size: .74em; line-height: 1.4; box-shadow: 0 2px 4px rgba(29,29,27,.06); }
   .cartao.ruim { border-left-color: var(--ds-vermelho); background: var(--ds-vermelho-claro); }
   .cartao.bom { border-left-color: var(--ds-verde); background: var(--ds-verde-claro); }
 
-  /* Linha do tempo do problema */
-  .tempo { list-style: none; margin: 0 !important; padding: 0; display: grid; gap: 14px; font-size: .7em; }
-  .tempo li { display: grid; grid-template-columns: 110px 1fr; gap: 20px; align-items: baseline; margin: 0; }
-  .tempo li b { font: 700 1.1em var(--ds-font-family-heading); color: var(--ds-primary); }
-  .tempo li.erro b { color: var(--ds-vermelho); }
+  /* Mapa dos módulos: uma linha por camada */
+  .mapa { display: grid; gap: 12px; }
+  .linha { display: grid; grid-template-columns: 220px repeat(4, 1fr); gap: 12px; align-items: stretch; }
+  .linha h3 { font-size: .58em; margin: 0; align-self: center; color: var(--ds-texto-2); font-family: var(--ds-font-family-body); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .mod { background: #fff; border: 1px solid var(--ds-borda); border-top: 7px solid var(--ds-cinza); border-radius: 10px; padding: 10px 14px; font-size: .45em; line-height: 1.3; color: var(--ds-texto-2); box-shadow: 0 2px 4px rgba(29,29,27,.05); }
+  .mod b { display: block; font: 700 1.45em var(--ds-font-family-heading); color: var(--ds-primary-escuro); }
+  .mod.srv { border-top-color: var(--ds-primary); }
+  .mod.cid { border-top-color: var(--ds-verde); }
+  .legenda { display: flex; gap: 26px; margin-top: 16px; font-size: .45em; color: var(--ds-texto-2); }
+  .legenda span { display: inline-flex; align-items: center; gap: 8px; }
+  .legenda i { width: 26px; height: 7px; border-radius: 4px; background: var(--ds-cinza); }
+  .legenda i.srv { background: var(--ds-primary); } .legenda i.cid { background: var(--ds-verde); }
+
+  /* Quem usa o quê */
+  .publicos { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 22px; }
+  .publico { background: #fff; border: 1px solid var(--ds-borda); border-radius: 16px; padding: 26px 26px 20px; box-shadow: 0 8px 16px rgba(0,16,32,.06); }
+  .publico h3 { font-size: 1.1em; }
+  .publico p { font-size: .55em; color: var(--ds-texto-2); margin: 0 0 14px; line-height: 1.35; }
+  .publico .pilulas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .publico .pilulas i { font: 700 .5em var(--ds-font-family-body); font-style: normal; padding: 5px 14px; border-radius: 99px; background: #eee; color: var(--ds-texto-2); }
+  .publico.srv { border: 3px solid var(--ds-primary); }
+  .publico.srv .pilulas i { background: var(--ds-primary); color: #fff; }
+  .publico.srv .selo { display: inline-block; margin-bottom: 10px; font: 700 .45em var(--ds-font-family-body); background: var(--ds-golden); color: var(--ds-primary-escuro); padding: 3px 12px; border-radius: 99px; }
+  .publico.cid .pilulas i { background: var(--ds-verde-claro); color: var(--ds-verde); }
 
   /* Três camadas */
   .camadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -63,59 +81,30 @@
   .camada.orgao small { background: var(--ds-golden); color: var(--ds-primary-escuro); }
   .camada p { margin: 0; color: var(--ds-texto-2); }
 
-  /* Grade de situação */
-  .kpis { display: flex; gap: 56px; margin: -6px 0 18px; }
-  .kpis div { font-size: .55em; color: var(--ds-texto-2); }
-  .kpis b { display: block; font: 700 2.6em/1 var(--ds-font-family-heading); color: var(--ds-texto); }
-  .kpis .ok b { color: var(--ds-primary); } .kpis .no b { color: var(--ds-vermelho); }
-  table.grade { width: 100%; border-collapse: collapse; font-size: .54em; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(29,29,27,.06); }
-  table.grade th, table.grade td { padding: 9px 16px; border-bottom: 1px solid var(--ds-borda); text-align: left; vertical-align: middle; }
-  table.grade th { background: var(--ds-primary); color: #fff; font: 600 .85em var(--ds-font-family-heading); }
-  table.grade td:first-child { font-weight: 700; color: var(--ds-primary-escuro); }
-  table.grade td:last-child { font-weight: 700; }
-  .d { display: inline-block; width: 26px; height: 26px; border-radius: 50%; box-sizing: border-box; vertical-align: middle; }
-  .d.ok { background: var(--ds-primary); }
-  .d.pa { border: 3px solid var(--ds-primary); background: linear-gradient(90deg, transparent 50%, var(--ds-primary) 50%); }
-  .d.no { border: 3px solid var(--ds-vermelho); }
-  .d.na { width: 22px; height: 3px; border-radius: 0; background: var(--ds-borda); }
-  .legenda { display: flex; gap: 28px; font-size: .45em; color: var(--ds-texto-2); margin-top: 12px; }
-  .legenda span { display: inline-flex; align-items: center; gap: 8px; }
-  .legenda .d { width: 18px; height: 18px; } .legenda .d.na { width: 18px; height: 3px; }
+  /* Jornada */
+  .passos { list-style: none; margin: 0 !important; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; counter-reset: p; position: relative; }
+  .passos::before { content: ""; position: absolute; top: 40px; left: 8%; right: 8%; height: 4px; background: var(--ds-primary); }
+  .passos li { position: relative; text-align: center; counter-increment: p; margin: 0; font-size: .6em; line-height: 1.35; }
+  .passos li::before { content: counter(p); display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; border: 5px solid var(--ds-primary); background: #fff; font: 700 1.9em var(--ds-font-family-heading); color: var(--ds-primary); position: relative; }
+  .passos li b { display: block; font: 700 1.25em var(--ds-font-family-heading); color: var(--ds-primary-escuro); margin-bottom: 6px; }
+  .passos li.fim::before { border-color: var(--ds-golden); background: var(--ds-primary-escuro); color: var(--ds-golden); }
+  .passos li small { display: inline-block; margin-top: 10px; font-size: .9em; font-weight: 700; color: var(--ds-primary); background: var(--ds-primary-claro); padding: 3px 12px; border-radius: 99px; }
+  .passos li small.srv { background: var(--ds-golden); color: var(--ds-primary-escuro); }
+  .portas { display: flex; justify-content: center; gap: 14px; margin-top: 30px; font-size: .55em; color: var(--ds-texto-2); align-items: center; }
+  .portas i { font-style: normal; font-weight: 700; color: var(--ds-primary); background: #fff; border: 2px solid var(--ds-primary); padding: 5px 18px; border-radius: 99px; }
 
-  table.quem { width: 100%; border-collapse: collapse; font-size: .66em; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(29,29,27,.06); }
-  table.quem th, table.quem td { padding: 15px 22px; border-bottom: 1px solid var(--ds-borda); text-align: left; }
+  table.quem { width: 100%; border-collapse: collapse; font-size: .62em; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(29,29,27,.06); }
+  table.quem th, table.quem td { padding: 15px 22px; border-bottom: 1px solid var(--ds-borda); text-align: left; vertical-align: top; }
   table.quem th { background: var(--ds-primary); color: #fff; font: 600 .8em var(--ds-font-family-heading); letter-spacing: .04em; text-transform: uppercase; }
-  table.quem td:last-child { font-weight: 700; color: var(--ds-primary-escuro); white-space: nowrap; }
-  .tag { display: inline-block; font: 700 .85em var(--ds-font-family-body); padding: 3px 14px; border-radius: 99px; background: var(--ds-golden); color: var(--ds-primary-escuro); }
-  .tag.xvia { background: var(--ds-primary-claro); color: var(--ds-primary); }
-
-  /* Fluxo da automação */
-  .fluxo { display: grid; grid-template-columns: 1.1fr auto 1fr auto 1fr auto 1fr; align-items: center; gap: 14px; }
-  .etapa { background: #fff; border: 3px solid var(--ds-primary); border-radius: 16px; padding: 18px 20px; font-size: .58em; line-height: 1.35; text-align: center; box-shadow: 0 8px 12px rgba(29,29,27,.05); }
-  .etapa b { display: block; font: 700 1.35em var(--ds-font-family-heading); color: var(--ds-primary-escuro); margin-bottom: 6px; }
-  .etapa.pedido { background: var(--ds-primary); border-color: var(--ds-primary); color: #fff; }
-  .etapa.pedido b { color: #fff; }
-  .etapa.ok { border-color: var(--ds-verde); } .etapa.ok b { color: var(--ds-verde); }
-  .seta { font: 700 1.3em var(--ds-font-family-heading); color: var(--ds-primary); }
-  .seta small { display: block; font: 700 .35em var(--ds-font-family-body); color: var(--ds-primary-escuro); background: var(--ds-golden); padding: 2px 8px; border-radius: 99px; text-align: center; }
-  .ambientes { display: flex; justify-content: center; gap: 14px; margin-top: 26px; font-size: .55em; color: var(--ds-texto-2); align-items: center; }
-  .ambientes i { font-style: normal; font-weight: 700; color: var(--ds-primary); background: var(--ds-primary-claro); padding: 4px 16px; border-radius: 99px; }
-  .regras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
-  .regras div { background: #fff; border: 1px solid var(--ds-borda); border-radius: 12px; padding: 14px 18px; font-size: .5em; line-height: 1.35; color: var(--ds-texto-2); }
-  .regras b { display: block; color: var(--ds-primary-escuro); font-size: 1.15em; margin-bottom: 4px; }
-
-  .status { display: grid; gap: 14px; font-size: .72em; }
-  .status div { display: flex; gap: 20px; align-items: center; }
-  .selo { min-width: 120px; text-align: center; font: 700 .7em var(--ds-font-family-body); padding: 7px 16px; border-radius: 99px; background: var(--ds-primary-claro); color: var(--ds-primary); }
-  .selo.agora { background: var(--ds-golden); color: var(--ds-primary-escuro); }
-  .status small { color: var(--ds-texto-2); font-size: .8em; }
+  table.quem td:first-child { font-weight: 700; color: var(--ds-primary-escuro); white-space: nowrap; }
+  table.quem td small { color: var(--ds-texto-2); }
 
   .pedido-final { background: var(--ds-primary); border-radius: 20px; padding: 56px 64px; box-shadow: 0 16px 32px rgba(0,79,159,.25); }
   .pedido-final .faixa { color: #cfe0f3; }
   .pedido-final .frase { color: #fff; font-size: 1.6em; }
   .pedido-final .frase em { font-style: normal; box-shadow: inset 0 -.26em 0 rgba(255,213,0,.75); }
-  .pedido-final ol { color: #fff; font-size: .7em; margin-top: 1em; }
-  .pedido-final p.link { font-size: .6em; margin-top: 1.2em; color: #fff; }
+  .pedido-final p { color: #fff; font-size: .66em; margin-top: 1em; line-height: 1.45; }
+  .pedido-final p.link { font-size: .58em; }
   .pedido-final p.link a { color: #fff; text-decoration: underline; }
 
   .rodape { position: fixed; bottom: 14px; left: 24px; font: 13px var(--ds-font-family-body); color: var(--ds-texto-2); z-index: 30; }
@@ -128,114 +117,108 @@
 <section>
   <div class="faixa">SETDIG · Superintendência de Governo Digital</div>
   <h1>Liberação de <em class="marca">módulo</em><br>da plataforma</h1>
-  <p class="lead">Como um servidor de órgão passa a usar o X-Forms, o X-Flows, o CMS e os outros módulos.<br>O que já está escrito, o que falta e como vamos automatizar.</p>
+  <p class="lead">Os módulos da Plataforma de Governo Digital,<br>como o servidor do órgão ganha acesso e o caminho do pedido ao primeiro uso.</p>
 </section>
 
 <section>
-  <div class="faixa">O problema</div>
-  <h2>Hoje cada liberação é <em class="marca">manual</em> e depende de quem lembra</h2>
-  <div class="duas">
-    <ol class="tempo">
-      <li class="erro"><b>26/11</b><span>A Daniele vê "Acesso restrito" no X-Forms Designer, mesmo com o papel de administrador.</span></li>
-      <li class="erro"><b>27/11</b><span>Causa: o papel estava <strong style="color:var(--ds-vermelho)">direto no usuário</strong>, não no grupo.</span></li>
-      <li><b>30/11</b><span>A X-VIA move todos para o grupo e cria o client próprio do X-Forms.</span></li>
-    </ol>
-    <div class="cartao ruim"><h3>Como está</h3>Duas ou três telas por pedido (SmartPass e o painel do módulo). Cada módulo tem um caminho diferente, e só o X-Forms tem o passo a passo escrito com a regra do grupo.</div>
+  <div class="faixa">Os módulos</div>
+  <h2>A plataforma em cinco camadas</h2>
+  <div class="mapa" role="img" aria-label="Módulos da plataforma por camada: acesso do cidadão (Portal, Minha Área, Serviços, CMS), login único (SmartPass), construir serviço (X-Forms, X-Flows, Orquestrador, Design System), troca de dados (Servidor Seguro, Integrações) e inteligência artificial (X-Agents).">
+    <div class="linha"><h3>Acesso do cidadão</h3>
+      <div class="mod cid"><b>Portal</b>Porta única dos serviços</div>
+      <div class="mod cid"><b>Minha Área</b>Área logada do cidadão</div>
+      <div class="mod cid"><b>Serviços</b>No app e no portal</div>
+      <div class="mod srv"><b>CMS</b>Cartas de serviço do órgão</div>
+    </div>
+    <div class="linha"><h3>Login único</h3>
+      <div class="mod"><b>SmartPass</b>Login de cidadãos, servidores e sistemas</div>
+    </div>
+    <div class="linha"><h3>Construir serviço</h3>
+      <div class="mod srv"><b>X-Forms</b>Formulário sem programar</div>
+      <div class="mod srv"><b>X-Flows</b>Caminho de análise no órgão</div>
+      <div class="mod srv"><b>Orquestrador</b>Serviço com regra própria</div>
+      <div class="mod srv"><b>Design System</b>Componentes visuais de MS</div>
+    </div>
+    <div class="linha"><h3>Troca de dados</h3>
+      <div class="mod"><b>Servidor Seguro</b>Dados seguros entre órgãos</div>
+      <div class="mod"><b>Integrações</b>Sistemas e bases do Estado</div>
+    </div>
+    <div class="linha"><h3>Inteligência artificial</h3>
+      <div class="mod srv"><b>X-Agents</b>Agentes de IA para atender</div>
+    </div>
+  </div>
+  <div class="legenda"><span><i class="cid"></i>Cidadão</span><span><i class="srv"></i>Servidor do órgão: precisa de liberação</span><span><i></i>Plataforma: X-VIA e SETDIG</span></div>
+</section>
+
+<section>
+  <div class="faixa">Quem usa o quê</div>
+  <h2>Só alguns módulos precisam de <em class="marca">liberação</em></h2>
+  <div class="publicos">
+    <div class="publico cid"><h3>Cidadão</h3><p>Cria a própria conta no SmartPass. Ninguém precisa liberar.</p><div class="pilulas"><i>Portal</i><i>Minha Área</i><i>Serviços</i></div></div>
+    <div class="publico srv"><span class="selo">Precisa de liberação</span><h3>Servidor do órgão</h3><p>Pede o acesso. A SETDIG libera o módulo e o perfil.</p><div class="pilulas"><i>CMS</i><i>X-Forms</i><i>X-Flows</i><i>X-Agents</i><i>Orquestrador</i><i>Design System</i></div></div>
+    <div class="publico"><h3>Plataforma</h3><p>Só a X-VIA e a SETDIG mexem.</p><div class="pilulas"><i>SmartPass</i><i>Servidor Seguro</i><i>Integrações</i></div></div>
   </div>
 </section>
 
 <section>
   <div class="faixa">A regra em uma frase</div>
   <p class="frase">O acesso chega pelo <em class="marca">grupo</em>,<br>nunca direto no usuário.</p>
-  <p class="nota">Quem entra num grupo precisa <b>sair e entrar de novo</b> no portal para o papel novo valer.</p>
+  <p class="nota">Quem entra num grupo precisa <b>sair e entrar de novo</b> no portal para o acesso novo valer.</p>
 </section>
 
 <section>
-  <div class="faixa">As três camadas</div>
+  <div class="faixa">Como funciona</div>
   <h2>Liberar um módulo tem até três passos</h2>
   <div class="camadas">
     <div class="camada orgao"><span class="n">1</span><h3>Habilitar o órgão</h3><small>Uma vez por módulo</small><p>Ex.: criar o projeto da secretaria no X-Flows ou o subgrupo do órgão no GitLab.</p></div>
     <div class="camada"><span class="n">2</span><h3>Pessoa no SmartPass</h3><small>A cada servidor</small><p>Deixa <b>entrar</b> no módulo. Ex.: grupo <code>xforms-designer/editor</code>.</p></div>
     <div class="camada"><span class="n">3</span><h3>Pessoa no módulo</h3><small>A cada servidor</small><p>Diz o que ela <b>pode fazer</b> lá dentro. Ex.: Editor no projeto do X-Flows.</p></div>
   </div>
-  <p class="nota">Só a camada 2 não basta: a pessoa vê o módulo vazio ou "Acesso restrito".</p>
+  <p class="nota">Só o passo 2 não basta: a pessoa vê o módulo vazio ou "Acesso restrito".</p>
 </section>
 
 <section>
-  <div class="faixa">Situação em 08/12/2026</div>
-  <h2>Só 3 de 9 módulos têm a liberação escrita de ponta a ponta</h2>
-  <div class="kpis"><div class="ok"><b>9</b>passos mapeados</div><div><b>3</b>parciais</div><div class="no"><b>11</b>faltando ou não confirmados</div></div>
-  <table class="grade">
-    <tr><th>Módulo</th><th>1. Órgão</th><th>2. SmartPass</th><th>3. Módulo</th><th>Quem resolve</th></tr>
-    <tr><td>X-Forms</td><td><span class="d no"></span></td><td><span class="d ok"></span></td><td><span class="d ok"></span></td><td>SGD</td></tr>
-    <tr><td>X-Flows</td><td><span class="d ok"></span></td><td><span class="d pa"></span></td><td><span class="d ok"></span></td><td>SGD</td></tr>
-    <tr><td>CMS</td><td><span class="d pa"></span></td><td><span class="d no"></span></td><td><span class="d pa"></span></td><td>SGD</td></tr>
-    <tr><td>X-Agents</td><td><span class="d no"></span></td><td><span class="d no"></span></td><td><span class="d no"></span></td><td>SGD</td></tr>
-    <tr><td>Orquestrador</td><td><span class="d ok"></span></td><td><span class="d na"></span></td><td><span class="d ok"></span></td><td>—</td></tr>
-    <tr><td>Design System</td><td><span class="d ok"></span></td><td><span class="d na"></span></td><td><span class="d na"></span></td><td>—</td></tr>
-    <tr><td>SmartPass (sistema do órgão)</td><td><span class="d ok"></span></td><td><span class="d ok"></span></td><td><span class="d na"></span></td><td>—</td></tr>
-    <tr><td>Servidor Seguro</td><td><span class="d no"></span></td><td><span class="d no"></span></td><td><span class="d no"></span></td><td>X-VIA</td></tr>
-    <tr><td>Integrações</td><td><span class="d no"></span></td><td><span class="d no"></span></td><td><span class="d no"></span></td><td>X-VIA</td></tr>
-  </table>
-  <div class="legenda"><span><i class="d ok"></i>Mapeado</span><span><i class="d pa"></i>Parcial</span><span><i class="d no"></i>Falta</span><span><i class="d na"></i>Não se aplica</span></div>
+  <div class="faixa">A jornada do servidor</div>
+  <h2>Do pedido ao primeiro uso</h2>
+  <ol class="passos">
+    <li><b>Pede</b>com nome, CPF, órgão, módulo e perfil<br><small class="srv">Servidor</small></li>
+    <li><b>Conferência</b>módulo, perfil e se o órgão já usa<br><small>SETDIG</small></li>
+    <li><b>Entra no grupo</b>do módulo, no SmartPass<br><small>SETDIG</small></li>
+    <li><b>Recebe o papel</b>dentro do módulo<br><small>SETDIG</small></li>
+    <li><b>Sai e entra</b>de novo no portal e abre o módulo<br><small class="srv">Servidor</small></li>
+    <li class="fim"><b>Trabalha</b>no módulo<br><small class="srv">Servidor</small></li>
+  </ol>
+  <div class="portas">O pedido chega por <i>e-mail à SGD</i> ou <i>chamado no GLPI</i></div>
+  <p class="nota" style="text-align:center">Órgão que ainda não usa o módulo é habilitado uma vez, no passo 2, com a X-VIA.</p>
 </section>
 
 <section>
-  <div class="faixa">O que falta</div>
-  <h2>Cada lacuna tem um dono</h2>
+  <div class="faixa">O que pedir</div>
+  <h2>Perfis de cada módulo</h2>
   <table class="quem">
-    <tr><th>Lacuna</th><th>Quem resolve</th></tr>
-    <tr><td>Grupo no SmartPass para X-Flows, CMS e X-Agents (hoje o papel vai direto no usuário)</td><td><span class="tag">SGD</span></td></tr>
-    <tr><td>Separar o X-Forms por órgão</td><td><span class="tag">SGD</span></td></tr>
-    <tr><td>Separar os papéis por projeto no X-Flows</td><td><span class="tag">SGD</span></td></tr>
-    <tr><td>CMS: quem vincula o Coordenador e o Gerente ao órgão</td><td><span class="tag">SGD</span></td></tr>
-    <tr><td>X-Agents: há um espaço por órgão? Quem cria?</td><td><span class="tag">SGD</span></td></tr>
-    <tr><td>Servidor Seguro e Integrações: o órgão recebe acesso?</td><td><span class="tag xvia">X-VIA</span></td></tr>
+    <tr><th>Módulo</th><th>Perfis</th></tr>
+    <tr><td>X-Forms</td><td><b>Administrador</b> <small>publica, aprova, exclui, baixa respostas</small> · <b>Editor</b> <small>cria e propõe em rascunho</small></td></tr>
+    <tr><td>X-Flows</td><td><b>Admin</b>, <b>Editor</b> ou <b>Viewer</b> <small>no projeto da secretaria</small></td></tr>
+    <tr><td>CMS</td><td><b>Coordenador</b> <small>escreve as cartas</small> · <b>Gerente</b> <small>responde pelas cartas do órgão e envia</small></td></tr>
+    <tr><td>Orquestrador e Design System</td><td>Acesso ao GitLab <small>pela carta de serviço “Conceder acesso ao GitLab”</small></td></tr>
+    <tr><td>X-Agents e outros</td><td>Fale com a SETDIG</td></tr>
   </table>
 </section>
 
 <section>
-  <div class="faixa">Automação</div>
-  <h2>Um pedido vira arquivo; a ferramenta faz o resto</h2>
-  <div class="fluxo">
-    <div class="etapa pedido"><b>Pedido</b>órgão, módulo, pessoas e perfil</div>
-    <span class="seta">→</span>
-    <div class="etapa"><b>Planejar</b>mostra o que vai mudar</div>
-    <span class="seta">→<small>ok da SGD</small></span>
-    <div class="etapa"><b>Aplicar</b>grava só o que falta</div>
-    <span class="seta">→</span>
-    <div class="etapa ok"><b>Verificar</b>o papel chega no login?</div>
-  </div>
-  <div class="ambientes">O mesmo pedido roda em <i>dev</i><i>hom</i><i>prod</i> só trocando o ambiente</div>
-  <div class="regras">
-    <div><b>Sempre pelo grupo</b>Nunca papel direto no usuário.</div>
-    <div><b>Não duplica</b>Rodar de novo não muda quem já tem acesso.</div>
-    <div><b>Tira o acesso</b>O mesmo pedido, quando a pessoa sai do órgão.</div>
-    <div><b>Sem senha no código</b>Uma conta de serviço por ambiente, com o mínimo.</div>
-  </div>
-</section>
-
-<section>
-  <div class="faixa">Fases</div>
-  <h2>Do mais pronto para o menos pronto</h2>
-  <div class="status">
-    <div><span class="selo agora">Agora</span>0. Definir os grupos e pedir à X-VIA uma conta de serviço por ambiente</div>
-    <div><span class="selo">1</span>X-Forms em desenvolvimento: pessoa no grupo pelo SmartPass</div>
-    <div><span class="selo">2</span>X-Flows: projeto da secretaria e membros <small>(já testado por API em 25/11)</small></div>
-    <div><span class="selo">3</span>Homologação e produção: só configuração e conta de serviço</div>
-    <div><span class="selo">4</span>CMS e X-Agents, depois de mapeados</div>
-    <div><span class="selo">5</span>Tirar acesso e teste de ponta a ponta</div>
+  <div class="faixa">Se não abrir</div>
+  <h2>“Acesso restrito”: o que fazer</h2>
+  <div class="duas">
+    <div class="cartao"><h3>1. Sair e entrar de novo</h3>O login antigo não traz o acesso novo. Saia do portal, entre de novo e abra o módulo.</div>
+    <div class="cartao ruim"><h3>2. Continuou?</h3>Avise a SETDIG pelo mesmo canal do pedido, com o print da tela. A SETDIG confere o grupo e, se preciso, aciona a X-VIA.</div>
   </div>
 </section>
 
 <section>
   <div class="pedido-final">
-    <div class="faixa">O pedido</div>
-    <p class="frase">Aprovar o caminho para a SGD <em>começar pela fase&nbsp;0</em>.</p>
-    <ol>
-      <li>Pedir à X-VIA uma conta de serviço por ambiente, só para membros de grupo.</li>
-      <li>Fechar com a X-VIA os grupos de X-Flows, CMS e X-Agents.</li>
-    </ol>
+    <div class="faixa">Para aprovar</div>
+    <p class="frase">Pedido de acesso por <em>e-mail à SGD</em> ou <em>chamado no GLPI</em>.</p>
+    <p>Duas portas de entrada para o mesmo caminho: a SETDIG confere, libera pelo grupo e avisa o servidor.</p>
     <p class="link">Detalhe: <a href="../../liberacao-modulos/">guia de padrão de serviço › Liberação de módulo</a></p>
   </div>
 </section>
