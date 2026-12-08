@@ -27,4 +27,9 @@ O push no `master` publica pelo GitHub Actions (`.github/workflows/gh-pages.yml`
   slides?"` no topo da página do tema.
 - A página do guia é a fonte; os slides resumem. Mudou a regra na página, atualize os slides.
 
+## O que não entra no guia
+
+O guia é público e fala com o órgão. Situação interna dos módulos, lacunas com responsável e planos de automação ficam
+no vault da SGD e nos repositórios internos, nunca aqui nem nos slides.
+
 O padrão de formulário mora no [estudo-formularios](https://github.com/fabioramos-02/estudo-formularios). Aqui ele só é apontado.
