@@ -16,4 +16,15 @@ python -m mkdocs build --strict   # antes de publicar
 
 O push no `master` publica pelo GitHub Actions (`.github/workflows/gh-pages.yml`).
 
+## Apresentações
+
+"Apresentação" aqui é sempre **reveal.js** (slides em HTML), nunca .pptx.
+
+- Mora em `docs/apresentacao/<tema>/index.html`, ao lado do tema (ex.: `governanca/`, `liberacao/`).
+- Copia o kit da `governanca/index.html`: reveal.js 5.1.0 do cdnjs, tokens do Design System MS (`--ds-*`), fonte
+  Avenir de `docs/assets/fonts/`, faixa, cartões e slide final "O pedido". Tamanho 1280×760.
+- Linka em dois lugares: no `nav` do `mkdocs.yml` ("<Tema> em slides", URL absoluta) e num `!!! tip "Quer ver em
+  slides?"` no topo da página do tema.
+- A página do guia é a fonte; os slides resumem. Mudou a regra na página, atualize os slides.
+
 O padrão de formulário mora no [estudo-formularios](https://github.com/fabioramos-02/estudo-formularios). Aqui ele só é apontado.

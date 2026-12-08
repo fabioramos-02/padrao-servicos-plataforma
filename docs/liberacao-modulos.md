@@ -3,6 +3,9 @@
 Como um servidor de órgão passa a usar um módulo da plataforma (X-Forms, X-Flows, CMS, Orquestrador e outros), o
 que já está escrito e o que ainda falta. Levantamento de 08/12/2026.
 
+!!! tip "Quer ver em slides?"
+    [Abra a apresentação da liberação de módulo](apresentacao/liberacao/index.html){ target=_blank }.
+
 ## 1. Três camadas
 
 Liberar um módulo tem até três camadas:
