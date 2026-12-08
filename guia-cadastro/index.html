@@ -749,9 +749,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-smartpass-por-a-pessoa-no-grupo" class="md-nav__link">
+  <a href="#2-smartpass-dar-a-permissao-do-modulo" class="md-nav__link">
     <span class="md-ellipsis">
-      2. SmartPass: pôr a pessoa no grupo
+      2. SmartPass: dar a permissão do módulo
     </span>
   </a>
   
@@ -996,9 +996,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-smartpass-por-a-pessoa-no-grupo" class="md-nav__link">
+  <a href="#2-smartpass-dar-a-permissao-do-modulo" class="md-nav__link">
     <span class="md-ellipsis">
-      2. SmartPass: pôr a pessoa no grupo
+      2. SmartPass: dar a permissão do módulo
     </span>
   </a>
   
@@ -1067,7 +1067,7 @@ módulo, as camadas da liberação e os perfis estão em <a href="../liberacao-m
 <td>Equipe de cadastro</td>
 </tr>
 <tr>
-<td>Pôr a pessoa no grupo do módulo, no SmartPass</td>
+<td>Dar a permissão do módulo no SmartPass (grupo ou permissão direta)</td>
 <td>Equipe de cadastro</td>
 </tr>
 <tr>
@@ -1100,18 +1100,32 @@ GLPI. Confira:</p>
 </ul>
 <p>Faltou algo: peça a quem pediu, no mesmo e-mail ou chamado.</p>
 <p><strong>O órgão já usa o módulo?</strong> Se não usa, peça à SETDIG que habilite o órgão e espere a resposta antes de seguir.</p>
-<h2 id="2-smartpass-por-a-pessoa-no-grupo">2. SmartPass: pôr a pessoa no grupo<a class="headerlink" href="#2-smartpass-por-a-pessoa-no-grupo" title="Permanent link">&para;</a></h2>
-<div class="admonition warning">
-<p class="admonition-title">Regra do SmartPass</p>
-<p>O acesso chega pelo <strong>grupo</strong>. Nunca atribua função direto no usuário.</p>
+<h2 id="2-smartpass-dar-a-permissao-do-modulo">2. SmartPass: dar a permissão do módulo<a class="headerlink" href="#2-smartpass-dar-a-permissao-do-modulo" title="Permanent link">&para;</a></h2>
+<p>No console do SmartPass, abra <strong>Usuários</strong> e busque a pessoa pelo CPF, nome ou e-mail. Depois:</p>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Como dar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X-Forms</td>
+<td>Aba <strong>Grupos</strong> → <strong>Entrar no grupo</strong> → <code>portal</code> › <code>xforms-designer</code> › <code>editor</code> (ou <code>admin</code>)</td>
+</tr>
+<tr>
+<td>CMS, X-Flows e X-Agents</td>
+<td>Aba <strong>Mapeamento de função</strong> → <strong>Atribuir função</strong> → <strong>Funções do cliente</strong> → <code>cms-user</code>, <code>xflows-user</code> ou <code>xagents-user</code></td>
+</tr>
+</tbody>
+</table>
+<p>Antes, confira se a pessoa já tem o grupo ou a permissão: não repita.</p>
+<div class="admonition note">
+<p class="admonition-title">Primeiro login</p>
+<p>No CMS, no X-Flows e no X-Agents, a pessoa precisa <strong>entrar uma vez</strong> no módulo antes do passo 3: é aí que ela
+aparece na lista do módulo. Avise-a para entrar e espere.</p>
 </div>
-<ol>
-<li>No console do SmartPass, abra <strong>Usuários</strong> e busque a pessoa pelo CPF, nome ou e-mail.</li>
-<li>Na aba <strong>Grupos</strong>, veja se ela já está no grupo do módulo.</li>
-<li>Se não está: <strong>Entrar no grupo</strong> e escolha o grupo do módulo e do perfil. Ex.: X-Forms Editor em
-   <code>portal</code> › <code>xforms-designer</code> › <code>editor</code>.</li>
-</ol>
-<p>X-Flows e CMS: o grupo de cada um ainda vai ser descrito aqui (<em>em construção</em>).</p>
 <h2 id="3-modulo-dar-o-perfil">3. Módulo: dar o perfil<a class="headerlink" href="#3-modulo-dar-o-perfil" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1131,11 +1145,11 @@ GLPI. Confira:</p>
 </tr>
 <tr>
 <td>CMS</td>
-<td>Dar a função e os órgãos em que a pessoa atua. <em>Passo a passo em construção</em></td>
+<td>A pessoa aparece como <strong>Pendente (SSO)</strong>. Abra o usuário, troque a <strong>Função</strong> e, para Gerente, Coordenador e Editor de órgão, marque os <strong>Órgãos</strong></td>
 </tr>
 <tr>
 <td>X-Agents</td>
-<td><em>Em definição</em></td>
+<td>Em <strong>Usuários</strong>, editar a pessoa: escolher a <strong>Função</strong> (User, Admin ou Owner) e o <strong>Grupo de permissões</strong>. User sem grupo fica em "Acesso pendente"</td>
 </tr>
 </tbody>
 </table>
@@ -1148,7 +1162,7 @@ aparecer "Acesso restrito", responda este e-mail com o print da tela.</p>
 <h2 id="se-aparecer-acesso-restrito">Se aparecer "Acesso restrito"<a class="headerlink" href="#se-aparecer-acesso-restrito" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Confirme que a pessoa saiu e entrou de novo no portal. O login antigo não traz o acesso novo.</li>
-<li>Confira o grupo no SmartPass e o perfil dentro do módulo.</li>
+<li>Confira o grupo ou a permissão no SmartPass e o perfil dentro do módulo.</li>
 <li>Está tudo certo e continua restrito: acione a SETDIG com o print. Não mexa na configuração do SmartPass.</li>
 </ol>
 

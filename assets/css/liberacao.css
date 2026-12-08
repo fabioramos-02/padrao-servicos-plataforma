@@ -45,3 +45,71 @@
   .md-typeset ol.lib-jornada li { text-align: left; padding-left: 3.2em; }
   .md-typeset ol.lib-jornada li::before { position: absolute; left: 0; top: 0; margin: 0; }
 }
+
+/* ===== Página "Liberação hoje": mapa de metrô dos módulos e trilhas de exemplo ===== */
+.lh { --lh-pronto: var(--lib-verde); --lh-parte: #e0a800; --lh-falta: #c8102e; --lh-na: var(--lib-cinza); }
+[data-md-color-scheme="slate"] .lh { --lh-parte: #ffd500; --lh-falta: #ff6b7d; }
+
+/* Legenda */
+.lh-legenda { display: flex; flex-wrap: wrap; gap: .4em 1.4em; margin: .8em 0 .2em; font-size: .66rem; color: var(--md-default-fg-color--light); }
+.lh-legenda span { display: inline-flex; align-items: center; gap: .45em; }
+
+/* Estação: cheia, meia, vazia, pontilhada */
+.lh-est i, .lh-legenda i { flex: none; width: 1.25em; height: 1.25em; border-radius: 50%; border: 3px solid var(--lh-c); background: var(--md-default-bg-color); box-sizing: border-box; }
+.lh .pronto { --lh-c: var(--lh-pronto); }
+.lh .parte  { --lh-c: var(--lh-parte); }
+.lh .falta  { --lh-c: var(--lh-falta); }
+.lh .na     { --lh-c: var(--lh-na); }
+.lh .pronto > i { background: var(--lh-c); box-shadow: inset 0 0 0 2px var(--md-default-bg-color); }
+.lh .parte > i  { background: linear-gradient(90deg, var(--lh-c) 50%, var(--md-default-bg-color) 50%); }
+.lh .na > i     { border-style: dotted; }
+
+/* Mapa */
+.lh-metro { margin: 1em 0 1.6em; border: 1px solid var(--lib-line); border-radius: 10px; padding: .4em 1em .8em; background:
+  radial-gradient(circle at 1px 1px, var(--md-default-fg-color--lightest) 1px, transparent 0) 0 0 / 14px 14px; }
+.lh-cab, .lh-linha { display: grid; grid-template-columns: 9em repeat(3, minmax(0, 1fr)); gap: 0 1em; align-items: start; }
+.lh-cab { padding: .6em 0 .5em; border-bottom: 2px solid var(--lib-azul); }
+.lh-cab span { font-size: .64rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--lib-azul); }
+.lh-linha { position: relative; padding: .85em 0; border-bottom: 1px dashed var(--lib-line); }
+.lh-linha:last-child { border-bottom: 0; }
+/* o trilho liga as três estações */
+.lh-linha::before { content: ""; position: absolute; top: calc(.85em + 6px); left: calc(9em + 1em + .6em); right: calc((100% - 9em - 3em) / 3 - .6em); height: 4px; border-radius: 2px; background: var(--lib-azul); opacity: .28; }
+.lh-mod { font-weight: 700; font-size: .82rem; line-height: 1.2; color: var(--md-default-fg-color); }
+.lh-mod small { display: block; font-weight: 400; font-size: .62rem; color: var(--md-default-fg-color--light); }
+.lh-est { position: relative; display: flex; flex-direction: column; gap: .35em; font-size: .66rem; line-height: 1.35; color: var(--md-default-fg-color--light); }
+.lh-est i { position: relative; z-index: 1; }
+.lh-est em { white-space: nowrap; font-style: normal; font-weight: 700; font-size: .58rem; letter-spacing: .05em; text-transform: uppercase; color: var(--lh-c); }
+.lh-linha:hover { background: color-mix(in srgb, var(--lib-azul) 5%, transparent); }
+
+/* Trilha de exemplo: quem age em cada passo */
+.md-typeset ol.lh-fluxo { list-style: none; margin: .6em 0 1em; padding: 0; display: flex; flex-wrap: wrap; gap: .5em 1.4em; counter-reset: f; }
+.md-typeset ol.lh-fluxo li { position: relative; margin: 0; flex: 1 1 8.5em; max-width: 13em; padding: .5em .7em .55em; border-radius: 8px; border: 1px solid var(--lib-line); border-left: 5px solid var(--lh-a); background: var(--md-default-bg-color); counter-increment: f; font-size: .66rem; line-height: 1.35; color: var(--md-default-fg-color--light); }
+.md-typeset ol.lh-fluxo li::before { content: counter(f) " · " attr(data-quem); display: block; font-size: .56rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--lh-a); margin-bottom: .15em; }
+.md-typeset ol.lh-fluxo li + li::after { content: ""; position: absolute; left: -1.2em; top: 50%; width: .55em; height: .55em; border-top: 2px solid var(--lib-cinza); border-right: 2px solid var(--lib-cinza); transform: translateY(-50%) rotate(45deg); }
+.md-typeset ol.lh-fluxo b { display: block; color: var(--md-default-fg-color); font-size: .76rem; }
+.lh-fluxo .sp  { --lh-a: var(--lib-azul); }
+.lh-fluxo .pes { --lh-a: var(--lib-cinza); }
+.lh-fluxo .adm { --lh-a: var(--lib-verde); }
+.lh-fluxo .git { --lh-a: #e24329; }
+.md-typeset ol.lh-fluxo li.fim { background: var(--lib-azul); border-color: var(--lib-azul); color: #fff; --lh-a: #fff; }
+.md-typeset ol.lh-fluxo li.fim b { color: #fff; }
+.lh-quem { display: flex; flex-wrap: wrap; gap: .3em 1.2em; font-size: .64rem; color: var(--md-default-fg-color--light); margin: .4em 0 0; }
+.lh-quem span::before { content: ""; display: inline-block; width: .9em; height: .9em; border-radius: 2px; margin-right: .4em; vertical-align: -.12em; background: var(--lh-a); }
+
+/* Entrada: estações acendem em sequência */
+@media (prefers-reduced-motion: no-preference) {
+  .lh-linha .lh-est i { animation: lh-acende .5s ease-out both; }
+  .lh-linha .lh-est:nth-of-type(2) i { animation-delay: .15s; }
+  .lh-linha .lh-est:nth-of-type(3) i { animation-delay: .3s; }
+  @keyframes lh-acende { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+}
+
+@media screen and (max-width: 44.9375em) {
+  .lh-cab { display: none; }
+  .lh-linha { grid-template-columns: minmax(0, 1fr); gap: .5em; }
+  .lh-linha::before { display: none; }
+  .lh-est { flex-direction: row; align-items: flex-start; }
+  .lh-est::before { content: attr(data-camada); font-weight: 700; min-width: 6.5em; color: var(--md-default-fg-color); }
+  .md-typeset ol.lh-fluxo li { max-width: none; flex-basis: 100%; }
+  .md-typeset ol.lh-fluxo li + li::after { display: none; }
+}

@@ -1127,14 +1127,15 @@ liberação) ou o <strong>sistema</strong> (só a X-VIA e a SETDIG mexem).</p>
 
 <h2 id="2-como-funciona-a-liberacao">2. Como funciona a liberação<a class="headerlink" href="#2-como-funciona-a-liberacao" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
-<p class="admonition-title">Regra do SmartPass</p>
-<p>O acesso chega pelo <strong>grupo</strong>, nunca atribuído direto no usuário. Quem entra num grupo precisa <strong>sair e entrar de
-novo</strong> no portal para o acesso novo valer.</p>
+<p class="admonition-title">Como o SmartPass libera</p>
+<p>No <strong>X-Forms</strong> o acesso chega pelo <strong>grupo</strong>. No <strong>CMS</strong>, no <strong>X-Flows</strong> e no <strong>X-Agents</strong>, hoje a permissão vai
+<strong>direto na pessoa</strong>. Em todos, quem recebe acesso novo precisa <strong>sair e entrar de novo</strong> no portal para valer.
+Situação de cada módulo e exemplos: <a href="../liberacao-hoje/">Liberação hoje</a>.</p>
 </div>
 <p>Liberar um módulo tem até três camadas:</p>
 <div class="lib lib-camadas">
 <div><b>1. Habilitar o órgão</b>Uma vez por módulo. Ex.: criar o projeto da secretaria no X-Flows ou o subgrupo do órgão no GitLab.<br><em>Quem faz: SETDIG e X-VIA.</em></div>
-<div><b>2. Pessoa no SmartPass</b>A cada pessoa. Deixa <strong>entrar</strong> no módulo, pelo grupo. Ex.: grupo <code>/portal/xforms-designer/editor</code>.<br><em>Quem faz: Equipe de cadastro.</em></div>
+<div><b>2. Pessoa no SmartPass</b>A cada pessoa. Deixa <strong>entrar</strong> no módulo. Ex.: grupo <code>/portal/xforms-designer/editor</code> no X-Forms; permissão <code>xflows-user</code> no X-Flows.<br><em>Quem faz: Equipe de cadastro.</em></div>
 <div><b>3. Pessoa no módulo</b>A cada pessoa. Diz o que ela <strong>pode fazer</strong> lá dentro. Ex.: Editor no projeto do X-Flows; Coordenador no CMS.<br><em>Quem faz: Equipe de cadastro.</em></div>
 </div>
 
@@ -1143,7 +1144,7 @@ novo</strong> no portal para o acesso novo valer.</p>
 <ol class="lib lib-jornada">
 <li><b>Pede o acesso</b>À Equipe de cadastro, por e-mail ou chamado no GLPI, com o chefe em cópia.</li>
 <li><b>O cadastro confere</b>Dados, módulo, perfil e se o órgão já usa o módulo. Se não usa, pede à SETDIG que habilite o órgão.</li>
-<li><b>Entra no grupo</b>O cadastro põe a pessoa no grupo do módulo no SmartPass.</li>
+<li><b>Ganha a entrada</b>O cadastro dá a permissão do módulo no SmartPass: o grupo, no X-Forms, ou a permissão direta, nos demais.</li>
 <li><b>Recebe o perfil</b>Dentro do módulo, o cadastro dá o perfil pedido.</li>
 <li><b>Sai e entra de novo</b>Quem pediu é avisado, sai do portal, entra de novo e abre o módulo.</li>
 <li class="fim"><b>Trabalha</b>Pronto. Se aparecer "Acesso restrito", responda ao cadastro com o print.</li>
@@ -1235,8 +1236,8 @@ novo</strong> no portal para o acesso novo valer.</p>
 </tr>
 <tr>
 <td>X-Agents</td>
-<td>Em definição</td>
-<td>Em definição. Pergunte à Equipe de cadastro</td>
+<td>Acesso ao X-Agents</td>
+<td><strong>User</strong>, <strong>Admin</strong> ou <strong>Owner</strong>, mais um <strong>grupo de permissões</strong>, que define o menu e os agentes que a pessoa vê. User sem grupo fica em "Acesso pendente"</td>
 </tr>
 </tbody>
 </table>
