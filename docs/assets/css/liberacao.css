@@ -23,6 +23,7 @@
 .lib-camadas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--lib-line); margin: 1em 0; }
 .lib-camadas > div { padding: .8em 1em; border-right: 1px solid var(--lib-line); font-size: .78rem; color: var(--md-default-fg-color--light); }
 .lib-camadas > div:last-child { border-right: 0; }
+.lib-camadas em { display: block; margin-top: .4em; font-style: normal; font-weight: 700; color: var(--lib-azul); }
 .lib-camadas b { display: block; color: var(--md-default-fg-color); font-size: .85rem; margin-bottom: .2em; }
 
 /* Jornada em passos */

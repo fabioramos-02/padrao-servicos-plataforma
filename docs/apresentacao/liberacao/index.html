@@ -113,6 +113,36 @@
   .pedido-final p.link { font-size: .58em; }
   .pedido-final p.link a { color: #fff; text-decoration: underline; }
 
+  .camada .faz { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--ds-borda); font-size: .85em; color: var(--ds-texto-2); }
+  .camada .faz b { color: var(--ds-primary-escuro); }
+
+  /* Como pedir */
+  .pedir { display: grid; grid-template-columns: 1.05fr 1fr; gap: 34px; align-items: start; }
+  .canal { background: #fff; border: 3px solid var(--ds-primary); border-radius: 16px; padding: 26px 30px; box-shadow: 0 8px 16px rgba(0,16,32,.06); }
+  .canal h3 { font-size: .8em; }
+  .canal .mail { display: block; font: 700 .82em var(--ds-font-family-heading); color: var(--ds-primary); margin: 6px 0 16px; word-break: break-all; }
+  .canal p { font-size: .55em; color: var(--ds-texto-2); margin: 0 0 10px; line-height: 1.4; }
+  .canal .ou { display: inline-block; font: 700 .5em var(--ds-font-family-body); background: var(--ds-primary-claro); color: var(--ds-primary); padding: 3px 12px; border-radius: 99px; margin: 4px 0 10px; }
+  .checklist { list-style: none; margin: 0 !important; padding: 0; font-size: .6em; }
+  .checklist li { position: relative; padding: 10px 0 10px 44px; border-bottom: 1px solid var(--ds-borda); }
+  .checklist li::before { content: ""; position: absolute; left: 6px; top: 12px; width: 22px; height: 22px; border-radius: 6px; border: 3px solid var(--ds-verde); background: var(--ds-verde-claro); }
+  .checklist li.chefe::before { border-color: var(--ds-golden); background: #fff7cc; }
+  .checklist li b { color: var(--ds-primary-escuro); }
+
+  /* Perfis do CMS */
+  .grupo-perfis { display: grid; grid-template-columns: 200px repeat(3, 1fr); gap: 14px; align-items: stretch; margin-bottom: 14px; }
+  .grupo-perfis h3 { font-size: .5em; margin: 0; align-self: center; color: var(--ds-texto-2); font-family: var(--ds-font-family-body); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .grupo-perfis h3 span { display: block; text-transform: none; letter-spacing: 0; font-weight: 600; margin-top: 4px; }
+  .perfil { background: #fff; border: 1px solid var(--ds-borda); border-top: 8px solid var(--ds-primary); border-radius: 12px; padding: 16px 20px; font-size: .5em; line-height: 1.38; color: var(--ds-texto-2); box-shadow: 0 2px 4px rgba(29,29,27,.05); }
+  .perfil b { display: block; font: 700 1.4em var(--ds-font-family-heading); color: var(--ds-primary-escuro); margin-bottom: 4px; }
+  .perfil.central { border-top-color: var(--ds-cinza); }
+  .perfil.ler { border-top-color: var(--ds-verde); }
+  .perfil .tag { display: inline-block; margin-top: 8px; font-weight: 700; font-size: .9em; padding: 2px 10px; border-radius: 99px; background: var(--ds-primary-claro); color: var(--ds-primary); }
+
+  /* Perfis dos outros módulos: entrar x poder fazer */
+  table.quem td small.cam { display: inline-block; font-weight: 700; color: var(--ds-primary); background: var(--ds-primary-claro); padding: 1px 10px; border-radius: 99px; margin-bottom: 4px; }
+  table.quem th small { display: block; font: 400 .9em var(--ds-font-family-body); text-transform: none; letter-spacing: 0; opacity: .85; }
+
   .rodape { position: fixed; bottom: 14px; left: 24px; font: 13px var(--ds-font-family-body); color: var(--ds-texto-2); z-index: 30; }
 </style>
 </head>
@@ -128,7 +158,7 @@
 <section>
   <div class="faixa">SETDIG · Superintendência de Governo Digital</div>
   <h1>Liberação de <em class="marca">módulo</em><br>da plataforma</h1>
-  <p class="lead">Os módulos da Plataforma de Governo Digital,<br>como a equipe do órgão ganha acesso e o caminho do pedido ao primeiro uso.</p>
+  <p class="lead">Os módulos da Plataforma de Governo Digital,<br>como a equipe do órgão ganha acesso, os perfis de cada módulo<br>e o caminho do pedido ao primeiro uso.</p>
 </section>
 
 <section>
@@ -166,7 +196,7 @@
   <h2>Só alguns módulos precisam de <em class="marca">liberação</em></h2>
   <div class="publicos">
     <div class="publico cid"><svg class="ic"><use href="#ic-cid"/></svg><h3>Cidadão</h3><p>Cria a própria conta no SmartPass. Ninguém precisa liberar.</p><div class="pilulas"><i>Portal</i><i>Minha Área</i><i>Serviços</i></div></div>
-    <div class="publico srv"><svg class="ic"><use href="#ic-eq"/></svg><span class="selo">Precisa de liberação</span><h3>Equipe do órgão</h3><p>Pede o acesso. A SETDIG libera o módulo e o perfil.</p><div class="pilulas"><i>CMS</i><i>X-Forms</i><i>X-Flows</i><i>X-Agents</i><i>Orquestrador</i><i>Design System</i></div></div>
+    <div class="publico srv"><svg class="ic"><use href="#ic-eq"/></svg><span class="selo">Precisa de liberação</span><h3>Equipe do órgão</h3><p>Pede o acesso. A <b>Equipe de cadastro</b> libera o módulo e o perfil.</p><div class="pilulas"><i>CMS</i><i>X-Forms</i><i>X-Flows</i><i>X-Agents</i><i>Orquestrador</i><i>Design System</i></div></div>
     <div class="publico"><svg class="ic"><use href="#ic-sis"/></svg><h3>Sistema</h3><p>Só a X-VIA e a SETDIG mexem.</p><div class="pilulas"><i>SmartPass</i><i>Servidor Seguro</i><i>Integrações</i></div></div>
   </div>
 </section>
@@ -181,9 +211,9 @@
   <div class="faixa">Como funciona</div>
   <h2>Liberar um módulo tem até três passos</h2>
   <div class="camadas">
-    <div class="camada orgao"><span class="n">1</span><h3>Habilitar o órgão</h3><small>Uma vez por módulo</small><p>Ex.: criar o projeto da secretaria no X-Flows ou o subgrupo do órgão no GitLab.</p></div>
-    <div class="camada"><span class="n">2</span><h3>Pessoa no SmartPass</h3><small>A cada pessoa</small><p>Deixa <b>entrar</b> no módulo. Ex.: grupo <code>xforms-designer/editor</code>.</p></div>
-    <div class="camada"><span class="n">3</span><h3>Pessoa no módulo</h3><small>A cada pessoa</small><p>Diz o que ela <b>pode fazer</b> lá dentro. Ex.: Editor no projeto do X-Flows.</p></div>
+    <div class="camada orgao"><span class="n">1</span><h3>Habilitar o órgão</h3><small>Uma vez por módulo</small><p>Ex.: criar o projeto da secretaria no X-Flows ou o subgrupo do órgão no GitLab.</p><p class="faz">Quem faz: <b>SETDIG e X-VIA</b></p></div>
+    <div class="camada"><span class="n">2</span><h3>Pessoa no SmartPass</h3><small>A cada pessoa</small><p>Deixa <b>entrar</b> no módulo. Ex.: grupo <code>xforms-designer/editor</code>.</p><p class="faz">Quem faz: <b>Equipe de cadastro</b></p></div>
+    <div class="camada"><span class="n">3</span><h3>Pessoa no módulo</h3><small>A cada pessoa</small><p>Diz o que ela <b>pode fazer</b> lá dentro. Ex.: Editor no projeto do X-Flows.</p><p class="faz">Quem faz: <b>Equipe de cadastro</b></p></div>
   </div>
   <p class="nota">Só o passo 2 não basta: a pessoa vê o módulo vazio ou "Acesso restrito".</p>
 </section>
@@ -192,27 +222,67 @@
   <div class="faixa">A jornada da equipe do órgão</div>
   <h2>Do pedido ao primeiro uso</h2>
   <ol class="passos">
-    <li><b>Pede</b>com nome, CPF, órgão, módulo e perfil<br><small class="srv">Equipe do órgão</small></li>
-    <li><b>Conferência</b>módulo, perfil e se o órgão já usa<br><small>SETDIG</small></li>
-    <li><b>Entra no grupo</b>do módulo, no SmartPass<br><small>SETDIG</small></li>
-    <li><b>Recebe o papel</b>dentro do módulo<br><small>SETDIG</small></li>
+    <li><b>Pede</b>com o chefe em cópia, dizendo módulo e perfil<br><small class="srv">Equipe do órgão</small></li>
+    <li><b>Conferência</b>dados, perfil e se o órgão já usa o módulo<br><small>Cadastro</small></li>
+    <li><b>Entra no grupo</b>do módulo, no SmartPass<br><small>Cadastro</small></li>
+    <li><b>Recebe o perfil</b>dentro do módulo<br><small>Cadastro</small></li>
     <li><b>Sai e entra</b>de novo no portal e abre o módulo<br><small class="srv">Equipe do órgão</small></li>
     <li class="fim"><b>Trabalha</b>no módulo<br><small class="srv">Equipe do órgão</small></li>
   </ol>
-  <div class="portas">O pedido chega por <i>e-mail à SGD</i> ou <i>chamado no GLPI</i></div>
-  <p class="nota" style="text-align:center">Órgão que ainda não usa o módulo é habilitado uma vez, no passo 2, com a X-VIA.</p>
+  <div class="portas">O pedido chega à Equipe de cadastro por <i>e-mail</i> ou <i>chamado no GLPI</i></div>
+  <p class="nota" style="text-align:center">Órgão que ainda não usa o módulo: o cadastro pede à SETDIG, que habilita o órgão uma vez com a X-VIA.</p>
 </section>
 
 <section>
-  <div class="faixa">O que pedir</div>
-  <h2>Perfis de cada módulo</h2>
+  <div class="faixa">Como pedir</div>
+  <h2>Um pedido, com o <em class="marca">chefe em cópia</em></h2>
+  <div class="pedir">
+    <div class="canal">
+      <h3>Equipe de cadastro</h3>
+      <span class="mail">suporte-cadastro@fazenda.ms.gov.br</span>
+      <span class="ou">ou</span>
+      <p><b>Chamado no GLPI</b> para a Equipe de cadastro.</p>
+      <p>O chefe da pessoa manda o pedido ou vai em cópia. É o aval do órgão.</p>
+    </div>
+    <ul class="checklist">
+      <li><b>Nome</b> completo</li>
+      <li><b>CPF</b> e <b>e-mail</b> de trabalho</li>
+      <li><b>Órgão</b> e setor</li>
+      <li><b>Módulo</b>: CMS, X-Forms, X-Flows…</li>
+      <li><b>Perfil</b> pedido no módulo</li>
+      <li class="chefe"><b>Chefe</b> no envio ou em cópia</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="faixa">Perfis · CMS da carta de serviço</div>
+  <h2>CMS: uma função e os órgãos onde atua</h2>
+  <div class="grupo-perfis">
+    <h3>No órgão<span>só nos órgãos da pessoa</span></h3>
+    <div class="perfil"><b>Gerente</b>Responde pelas cartas do órgão. Escreve, cria nova versão da carta publicada e envia para aprovação. Cuida dos dados do órgão e das unidades.<span class="tag">pede o órgão</span></div>
+    <div class="perfil"><b>Coordenador</b>Escreve e edita a carta em rascunho. Quem envia é o Gerente.<span class="tag">pede o órgão</span></div>
+    <div class="perfil ler"><b>Consulta</b>Só lê as cartas dos órgãos dela.<span class="tag">pede o órgão</span></div>
+  </div>
+  <div class="grupo-perfis">
+    <h3>Em todos os órgãos<span>funções centrais</span></h3>
+    <div class="perfil central"><b>Aprovador Central</b>A CGE. Consulta e aprova ou devolve a carta enviada.</div>
+    <div class="perfil central"><b>Administrador</b>SETDIG. Usuários, categorias e configuração do CMS.</div>
+    <div class="perfil central ler"><b>Consulta Geral</b>Só lê as cartas de todos os órgãos.</div>
+  </div>
+  <p class="nota">No pedido, diga a <b>função</b> e <b>em quais órgãos</b> a pessoa vai atuar.</p>
+</section>
+
+<section>
+  <div class="faixa">Perfis · Demais módulos</div>
+  <h2>Entrar e poder fazer, em cada módulo</h2>
   <table class="quem">
-    <tr><th>Módulo</th><th>Perfis</th></tr>
-    <tr><td>X-Forms</td><td><b>Administrador</b> <small>publica, aprova, exclui, baixa respostas</small> · <b>Editor</b> <small>cria e propõe em rascunho</small></td></tr>
-    <tr><td>X-Flows</td><td><b>Admin</b>, <b>Editor</b> ou <b>Viewer</b> <small>no projeto da secretaria</small></td></tr>
-    <tr><td>CMS</td><td><b>Coordenador</b> <small>escreve as cartas</small> · <b>Gerente</b> <small>responde pelas cartas do órgão e envia</small></td></tr>
-    <tr><td>Orquestrador e Design System</td><td>Acesso ao GitLab <small>pela carta de serviço “Conceder acesso ao GitLab”</small></td></tr>
-    <tr><td>X-Agents e outros</td><td>Fale com a SETDIG</td></tr>
+    <tr><th>Módulo</th><th>Entrar<small>SmartPass</small></th><th>Perfil<small>dentro do módulo</small></th></tr>
+    <tr><td>X-Forms</td><td>Grupo do X-Forms<br><small>o grupo já define o perfil</small></td><td><b>Administrador</b> <small>publica, aprova, exclui e baixa respostas</small><br><b>Editor</b> <small>cria e propõe em rascunho</small></td></tr>
+    <tr><td>X-Flows</td><td>Acesso ao X-Flows</td><td><small class="cam">na plataforma</small> <b>Membro</b>, <b>Operador</b> ou <b>Administrador</b><br><small class="cam">no projeto da secretaria</small> <b>Viewer</b>, <b>Editor</b> ou <b>Administrador</b></td></tr>
+    <tr><td>CMS</td><td>Acesso ao CMS</td><td>Função e órgãos <small>(slide anterior)</small></td></tr>
+    <tr><td>Orquestrador e<br>Design System</td><td colspan="2">GitLab, no subgrupo do órgão <small>pela carta de serviço “Conceder acesso ao GitLab”</small></td></tr>
+    <tr><td>X-Agents</td><td colspan="2">Perfis em definição <small>pergunte à Equipe de cadastro</small></td></tr>
   </table>
 </section>
 
@@ -221,16 +291,16 @@
   <h2>“Acesso restrito”: o que fazer</h2>
   <div class="duas">
     <div class="cartao"><h3>1. Sair e entrar de novo</h3>O login antigo não traz o acesso novo. Saia do portal, entre de novo e abra o módulo.</div>
-    <div class="cartao ruim"><h3>2. Continuou?</h3>Avise a SETDIG pelo mesmo canal do pedido, com o print da tela. A SETDIG confere o grupo e, se preciso, aciona a X-VIA.</div>
+    <div class="cartao ruim"><h3>2. Continuou?</h3>Responda ao cadastro no mesmo e-mail ou chamado, com o print da tela. O cadastro confere grupo e perfil e, se preciso, aciona a SETDIG.</div>
   </div>
 </section>
 
 <section>
   <div class="pedido-final">
     <div class="faixa">Para aprovar</div>
-    <p class="frase">Pedido de acesso por <em>e-mail à SGD</em> ou <em>chamado no GLPI</em>.</p>
-    <p>Duas portas de entrada para o mesmo caminho: a SETDIG confere, libera pelo grupo e avisa quem pediu.</p>
-    <p class="link">Detalhe: <a href="../../liberacao-modulos/">guia de padrão de serviço › Liberação de módulo</a></p>
+    <p class="frase">A gestão de acesso fica com a <em>Equipe de cadastro</em>.</p>
+    <p>Pedido por e-mail a <b>suporte-cadastro@fazenda.ms.gov.br</b> ou chamado no GLPI, com o chefe em cópia. O cadastro libera a pessoa no SmartPass e no módulo. A SETDIG e a X-VIA habilitam o órgão quando ele começa a usar um módulo.</p>
+    <p class="link">Detalhe: <a href="../../liberacao-modulos/">Liberação de módulo</a> · <a href="../../guia-cadastro/">Guia da Equipe de cadastro</a></p>
   </div>
 </section>
 

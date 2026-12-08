@@ -1,7 +1,10 @@
 # Liberação de módulo da plataforma
 
-Quais módulos a Plataforma de Governo Digital (PGD) tem, como a equipe do órgão ganha acesso a eles e o caminho do
-pedido até o primeiro uso.
+Quais módulos a Plataforma de Governo Digital (PGD) tem, como a equipe do órgão ganha acesso a eles, os perfis de cada
+módulo e o caminho do pedido até o primeiro uso.
+
+A gestão de acesso fica com a **Equipe de cadastro**. O passo a passo dela está no
+[Guia da Equipe de cadastro](guia-cadastro.md).
 
 !!! tip "Quer ver em slides?"
     [Abra a apresentação da liberação de módulo](apresentacao/liberacao/index.html){ target=_blank }.
@@ -45,9 +48,9 @@ liberação) ou o **sistema** (só a X-VIA e a SETDIG mexem).
 Liberar um módulo tem até três camadas:
 
 <div class="lib lib-camadas">
-<div><b>1. Habilitar o órgão</b>Uma vez por módulo. Ex.: criar o projeto da secretaria no X-Flows ou o subgrupo do órgão no GitLab.</div>
-<div><b>2. Pessoa no SmartPass</b>A cada pessoa. Deixa <strong>entrar</strong> no módulo, pelo grupo. Ex.: grupo <code>/portal/xforms-designer/editor</code>.</div>
-<div><b>3. Pessoa no módulo</b>A cada pessoa. Diz o que ela <strong>pode fazer</strong> lá dentro. Ex.: Editor no projeto do X-Flows; Coordenador no CMS.</div>
+<div><b>1. Habilitar o órgão</b>Uma vez por módulo. Ex.: criar o projeto da secretaria no X-Flows ou o subgrupo do órgão no GitLab.<br><em>Quem faz: SETDIG e X-VIA.</em></div>
+<div><b>2. Pessoa no SmartPass</b>A cada pessoa. Deixa <strong>entrar</strong> no módulo, pelo grupo. Ex.: grupo <code>/portal/xforms-designer/editor</code>.<br><em>Quem faz: Equipe de cadastro.</em></div>
+<div><b>3. Pessoa no módulo</b>A cada pessoa. Diz o que ela <strong>pode fazer</strong> lá dentro. Ex.: Editor no projeto do X-Flows; Coordenador no CMS.<br><em>Quem faz: Equipe de cadastro.</em></div>
 </div>
 
 Quem fica só com a camada 2 vê o módulo vazio ou "Acesso restrito".
@@ -55,29 +58,53 @@ Quem fica só com a camada 2 vê o módulo vazio ou "Acesso restrito".
 ## 3. A jornada da equipe do órgão
 
 <ol class="lib lib-jornada">
-<li><b>Pede o acesso</b>Por e-mail à SGD ou por chamado no GLPI, com nome, CPF, órgão, módulo e perfil.</li>
-<li><b>A SETDIG confere</b>Módulo, perfil e se o órgão já usa o módulo. Se não usa, habilita o órgão uma vez.</li>
-<li><b>Entra no grupo</b>A SETDIG põe a pessoa no grupo do módulo no SmartPass.</li>
-<li><b>Recebe o papel</b>Dentro do módulo, a pessoa ganha o papel pedido.</li>
+<li><b>Pede o acesso</b>À Equipe de cadastro, por e-mail ou chamado no GLPI, com o chefe em cópia.</li>
+<li><b>O cadastro confere</b>Dados, módulo, perfil e se o órgão já usa o módulo. Se não usa, pede à SETDIG que habilite o órgão.</li>
+<li><b>Entra no grupo</b>O cadastro põe a pessoa no grupo do módulo no SmartPass.</li>
+<li><b>Recebe o perfil</b>Dentro do módulo, o cadastro dá o perfil pedido.</li>
 <li><b>Sai e entra de novo</b>Quem pediu é avisado, sai do portal, entra de novo e abre o módulo.</li>
-<li class="fim"><b>Trabalha</b>Pronto. Se aparecer "Acesso restrito", avise a SETDIG.</li>
+<li class="fim"><b>Trabalha</b>Pronto. Se aparecer "Acesso restrito", responda ao cadastro com o print.</li>
 </ol>
 
-!!! note "Canal do pedido"
-    E-mail à SGD ou chamado no GLPI é a **proposta** da SETDIG e ainda está em aprovação.
+### Como pedir
+
+- **E-mail:** [suporte-cadastro@fazenda.ms.gov.br](mailto:suporte-cadastro@fazenda.ms.gov.br), ou
+- **Chamado no GLPI** para a Equipe de cadastro.
+
+No pedido vão o **nome completo**, o **CPF**, o **e-mail** de trabalho, o **órgão** e o setor, o **módulo** e o
+**perfil**. O **chefe** da pessoa manda o pedido ou vai em cópia: é o aval do órgão.
+
+!!! note "Em validação"
+    A gestão de acesso com a Equipe de cadastro é a proposta da SETDIG e ainda está em validação.
 
 Clique na figura para ampliar.
 
-[![Jornada da liberação: a equipe do órgão pede por e-mail ou GLPI, a SETDIG confere, a X-VIA habilita o órgão quando falta, a SETDIG põe a pessoa no grupo do SmartPass e dá o papel no módulo, a pessoa sai, entra de novo e abre o módulo](assets/liberacao-modulo.svg)](assets/liberacao-modulo.svg){ target=_blank }
+[![Jornada da liberação: a equipe do órgão pede à Equipe de cadastro por e-mail ou GLPI com o chefe em cópia; o cadastro confere e, se o órgão ainda não usa o módulo, a SETDIG e a X-VIA o habilitam; o cadastro põe a pessoa no grupo do SmartPass, dá o perfil no módulo e avisa; a pessoa sai, entra de novo e abre o módulo](assets/liberacao-modulo.svg)](assets/liberacao-modulo.svg){ target=_blank }
 
 Arquivo editável: [liberacao-modulo.bpmn](assets/liberacao-modulo.bpmn) (abre no [bpmn.io](https://demo.bpmn.io/)).
 
-## 4. O que pedir em cada módulo
+## 4. Perfis de cada módulo
 
-| Módulo | Perfis que dá para pedir |
-|---|---|
-| X-Forms | **Administrador** (publica, aprova, exclui, baixa respostas) ou **Editor** (cria e propõe em rascunho) |
-| X-Flows | **Admin**, **Editor** ou **Viewer** no projeto da secretaria |
-| CMS (carta de serviço) | **Coordenador** (escreve as cartas) ou **Gerente** (responde pelas cartas do órgão e envia) |
-| Orquestrador e Design System | Acesso pelo GitLab, pela carta de serviço. Veja [Governança](governanca.md) |
-| X-Agents e outros | Fale com a SETDIG |
+### CMS da carta de serviço
+
+Cada pessoa tem **uma função** e os **órgãos** em que atua. No pedido, diga a função e os órgãos.
+
+| Função | Onde atua | O que faz |
+|---|---|---|
+| **Gerente** | Só nos órgãos dele | Responde pelas cartas do órgão: escreve, cria nova versão da carta publicada e envia para aprovação. Cuida dos dados do órgão e das unidades |
+| **Coordenador** | Só nos órgãos dele | Escreve e edita a carta em rascunho. Quem envia é o Gerente |
+| **Consulta** | Só nos órgãos dela | Só lê |
+| **Aprovador Central** | Todos os órgãos | A CGE: consulta e aprova ou devolve a carta enviada |
+| **Administrador** | Todos os órgãos | SETDIG: usuários, categorias e configuração |
+| **Consulta Geral** | Todos os órgãos | Só lê |
+
+O órgão pede **Gerente**, **Coordenador** ou **Consulta**. As funções centrais são da SETDIG e da CGE.
+
+### Demais módulos
+
+| Módulo | Entrar (SmartPass) | Perfil dentro do módulo |
+|---|---|---|
+| X-Forms | Grupo do X-Forms; o grupo já define o perfil | **Administrador** (publica, aprova, exclui, baixa respostas) ou **Editor** (cria e propõe em rascunho) |
+| X-Flows | Acesso ao X-Flows | Na plataforma: **Membro**, **Operador** ou **Administrador**. No projeto da secretaria: **Viewer**, **Editor** ou **Administrador** |
+| Orquestrador e Design System | Não usa o SmartPass | GitLab, no subgrupo do órgão, pela carta de serviço. Veja [Governança](governanca.md) |
+| X-Agents | Em definição | Em definição. Pergunte à Equipe de cadastro |
