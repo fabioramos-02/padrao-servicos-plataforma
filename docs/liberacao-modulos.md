@@ -53,11 +53,11 @@ Detalhe do Orquestrador e do Design System: [Governança](governanca.md).
 
 | Lacuna | Com quem |
 |---|---|
-| Grupo no SmartPass para X-Flows, CMS e X-Agents (hoje a role vai direto no usuário) | Victor Carnaval (X-VIA, SmartPass) |
-| Separar o X-Forms por órgão | Aylime (X-VIA, Squad 2) |
-| Separar os papéis por projeto no X-Flows | Aylime (X-VIA, Squad 2) |
-| CMS: quem vincula o Coordenador e o Gerente ao órgão, e em que tela | X-VIA, time do CMS |
-| X-Agents: há um espaço por órgão? quem cria? | X-VIA, time do X-Agents |
+| Grupo no SmartPass para X-Flows, CMS e X-Agents (hoje a role vai direto no usuário) | SGD (SETDIG) |
+| Separar o X-Forms por órgão | SGD (SETDIG) |
+| Separar os papéis por projeto no X-Flows | SGD (SETDIG) |
+| CMS: quem vincula o Coordenador e o Gerente ao órgão, e em que tela | SGD (SETDIG) |
+| X-Agents: há um espaço por órgão? quem cria? | SGD (SETDIG) |
 | Servidor Seguro e Integrações: alguém do órgão recebe acesso? | X-VIA |
 
 ## 5. O que dá para automatizar
