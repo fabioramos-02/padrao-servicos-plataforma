@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_Collaboration_2" targetNamespace="http://bpmn.io/schema/bpmn">
-  <bpmn:collaboration id="Collaboration_2" name="Liberação de módulo: jornada do servidor do órgão">
+  <bpmn:collaboration id="Collaboration_2" name="Liberação de módulo: jornada da equipe do órgão">
     <bpmn:participant id="Participant_1" name="Liberação de módulo" processRef="Participant_1_Process" />
   </bpmn:collaboration>
   <bpmn:process id="Participant_1_Process" name="Liberação de módulo" isExecutable="true">
     <bpmn:laneSet id="LaneSet_1">
-      <bpmn:lane id="Lane_1" name="Servidor do órgão">
+      <bpmn:lane id="Lane_1" name="Equipe do órgão">
         <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>ExclusiveGateway_1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>SendTask_1</bpmn:flowNodeRef>
@@ -28,7 +28,7 @@
         <bpmn:flowNodeRef>UserTask_7</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="StartEvent_1" name="Servidor precisa usar um módulo" />
+    <bpmn:startEvent id="StartEvent_1" name="Pessoa do órgão precisa usar um módulo" />
     <bpmn:exclusiveGateway id="ExclusiveGateway_1" name="Por onde pede?" />
     <bpmn:sendTask id="SendTask_1" name="Enviar e-mail à SGD" />
     <bpmn:userTask id="UserTask_1" name="Abrir chamado no GLPI" />
@@ -39,11 +39,11 @@
     <bpmn:exclusiveGateway id="ExclusiveGateway_4" />
     <bpmn:userTask id="UserTask_4" name="SmartPass: pôr a pessoa no grupo do módulo" />
     <bpmn:userTask id="UserTask_5" name="Módulo: dar o papel da pessoa lá dentro" />
-    <bpmn:sendTask id="SendTask_2" name="Avisar o servidor que está liberado" />
+    <bpmn:sendTask id="SendTask_2" name="Avisar quem pediu que está liberado" />
     <bpmn:userTask id="UserTask_6" name="Sair, entrar de novo e abrir o módulo" />
     <bpmn:exclusiveGateway id="ExclusiveGateway_5" name="Abriu?" />
     <bpmn:userTask id="UserTask_7" name="Resolver o &#34;Acesso restrito&#34;" />
-    <bpmn:endEvent id="EndEvent_1" name="Servidor trabalhando no módulo" />
+    <bpmn:endEvent id="EndEvent_1" name="Pessoa trabalhando no módulo" />
     <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="ExclusiveGateway_1" />
     <bpmn:sequenceFlow id="Flow_2" name="E-mail" sourceRef="ExclusiveGateway_1" targetRef="SendTask_1" />
     <bpmn:sequenceFlow id="Flow_3" name="GLPI" sourceRef="ExclusiveGateway_1" targetRef="UserTask_1" />

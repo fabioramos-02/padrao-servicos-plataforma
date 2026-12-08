@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liberação de módulo da plataforma</title>
-<meta name="description" content="Os módulos da Plataforma de Governo Digital de MS, como funciona a liberação e a jornada do servidor do órgão — SETDIG/SGD">
+<meta name="description" content="Os módulos da Plataforma de Governo Digital de MS, como funciona a liberação e a jornada da equipe do órgão — SETDIG/SGD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
@@ -50,18 +50,24 @@
   .linha { display: grid; grid-template-columns: 220px repeat(4, 1fr); gap: 12px; align-items: stretch; }
   .linha h3 { font-size: .58em; margin: 0; align-self: center; color: var(--ds-texto-2); font-family: var(--ds-font-family-body); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
   .mod { background: #fff; border: 1px solid var(--ds-borda); border-top: 7px solid var(--ds-cinza); border-radius: 10px; padding: 10px 14px; font-size: .45em; line-height: 1.3; color: var(--ds-texto-2); box-shadow: 0 2px 4px rgba(29,29,27,.05); }
+  .mod { position: relative; padding-right: 48px; }
+  .mod .ic { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; color: var(--ds-cinza); }
+  .mod.srv .ic { color: var(--ds-primary); } .mod.cid .ic { color: var(--ds-verde); }
+  .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .mod b { display: block; font: 700 1.45em var(--ds-font-family-heading); color: var(--ds-primary-escuro); }
   .mod.srv { border-top-color: var(--ds-primary); }
   .mod.cid { border-top-color: var(--ds-verde); }
   .legenda { display: flex; gap: 26px; margin-top: 16px; font-size: .45em; color: var(--ds-texto-2); }
-  .legenda span { display: inline-flex; align-items: center; gap: 8px; }
-  .legenda i { width: 26px; height: 7px; border-radius: 4px; background: var(--ds-cinza); }
-  .legenda i.srv { background: var(--ds-primary); } .legenda i.cid { background: var(--ds-verde); }
+  .legenda span { display: inline-flex; align-items: center; gap: 8px; color: var(--ds-cinza); font-weight: 700; }
+  .legenda span.srv { color: var(--ds-primary); } .legenda span.cid { color: var(--ds-verde); }
+  .legenda .ic { width: 28px; height: 28px; }
 
   /* Quem usa o quê */
   .publicos { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 22px; }
   .publico { background: #fff; border: 1px solid var(--ds-borda); border-radius: 16px; padding: 26px 26px 20px; box-shadow: 0 8px 16px rgba(0,16,32,.06); }
   .publico h3 { font-size: 1.1em; }
+  .publico .ic { width: 64px; height: 64px; color: var(--ds-cinza); margin-bottom: 8px; display: block; }
+  .publico.srv .ic { color: var(--ds-primary); } .publico.cid .ic { color: var(--ds-verde); }
   .publico p { font-size: .55em; color: var(--ds-texto-2); margin: 0 0 14px; line-height: 1.35; }
   .publico .pilulas { display: flex; flex-wrap: wrap; gap: 8px; }
   .publico .pilulas i { font: 700 .5em var(--ds-font-family-body); font-style: normal; padding: 5px 14px; border-radius: 99px; background: #eee; color: var(--ds-texto-2); }
@@ -111,13 +117,18 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-cid" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="ic-eq" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M15.8 14.1c3.2-.3 5.7 1.8 5.7 5.4"/></symbol>
+  <symbol id="ic-sis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+</svg>
 <div class="reveal">
 <div class="slides">
 
 <section>
   <div class="faixa">SETDIG · Superintendência de Governo Digital</div>
   <h1>Liberação de <em class="marca">módulo</em><br>da plataforma</h1>
-  <p class="lead">Os módulos da Plataforma de Governo Digital,<br>como o servidor do órgão ganha acesso e o caminho do pedido ao primeiro uso.</p>
+  <p class="lead">Os módulos da Plataforma de Governo Digital,<br>como a equipe do órgão ganha acesso e o caminho do pedido ao primeiro uso.</p>
 </section>
 
 <section>
@@ -125,38 +136,38 @@
   <h2>A plataforma em cinco camadas</h2>
   <div class="mapa" role="img" aria-label="Módulos da plataforma por camada: acesso do cidadão (Portal, Minha Área, Serviços, CMS), login único (SmartPass), construir serviço (X-Forms, X-Flows, Orquestrador, Design System), troca de dados (Servidor Seguro, Integrações) e inteligência artificial (X-Agents).">
     <div class="linha"><h3>Acesso do cidadão</h3>
-      <div class="mod cid"><b>Portal</b>Porta única dos serviços</div>
-      <div class="mod cid"><b>Minha Área</b>Área logada do cidadão</div>
-      <div class="mod cid"><b>Serviços</b>No app e no portal</div>
-      <div class="mod srv"><b>CMS</b>Cartas de serviço do órgão</div>
+      <div class="mod cid"><svg class="ic" aria-hidden="true"><use href="#ic-cid"/></svg><b>Portal</b>Porta única dos serviços</div>
+      <div class="mod cid"><svg class="ic" aria-hidden="true"><use href="#ic-cid"/></svg><b>Minha Área</b>Área logada do cidadão</div>
+      <div class="mod cid"><svg class="ic" aria-hidden="true"><use href="#ic-cid"/></svg><b>Serviços</b>No app e no portal</div>
+      <div class="mod srv"><svg class="ic" aria-hidden="true"><use href="#ic-eq"/></svg><b>CMS</b>Cartas de serviço do órgão</div>
     </div>
     <div class="linha"><h3>Login único</h3>
-      <div class="mod"><b>SmartPass</b>Login de cidadãos, servidores e sistemas</div>
+      <div class="mod"><svg class="ic" aria-hidden="true"><use href="#ic-sis"/></svg><b>SmartPass</b>Login do cidadão, da equipe do órgão e dos sistemas</div>
     </div>
     <div class="linha"><h3>Construir serviço</h3>
-      <div class="mod srv"><b>X-Forms</b>Formulário sem programar</div>
-      <div class="mod srv"><b>X-Flows</b>Caminho de análise no órgão</div>
-      <div class="mod srv"><b>Orquestrador</b>Serviço com regra própria</div>
-      <div class="mod srv"><b>Design System</b>Componentes visuais de MS</div>
+      <div class="mod srv"><svg class="ic" aria-hidden="true"><use href="#ic-eq"/></svg><b>X-Forms</b>Formulário sem programar</div>
+      <div class="mod srv"><svg class="ic" aria-hidden="true"><use href="#ic-eq"/></svg><b>X-Flows</b>Caminho de análise no órgão</div>
+      <div class="mod srv"><svg class="ic" aria-hidden="true"><use href="#ic-eq"/></svg><b>Orquestrador</b>Serviço com regra própria</div>
+      <div class="mod srv"><svg class="ic" aria-hidden="true"><use href="#ic-eq"/></svg><b>Design System</b>Componentes visuais de MS</div>
     </div>
     <div class="linha"><h3>Troca de dados</h3>
-      <div class="mod"><b>Servidor Seguro</b>Dados seguros entre órgãos</div>
-      <div class="mod"><b>Integrações</b>Sistemas e bases do Estado</div>
+      <div class="mod"><svg class="ic" aria-hidden="true"><use href="#ic-sis"/></svg><b>Servidor Seguro</b>Dados seguros entre órgãos</div>
+      <div class="mod"><svg class="ic" aria-hidden="true"><use href="#ic-sis"/></svg><b>Integrações</b>Sistemas e bases do Estado</div>
     </div>
     <div class="linha"><h3>Inteligência artificial</h3>
-      <div class="mod srv"><b>X-Agents</b>Agentes de IA para atender</div>
+      <div class="mod srv"><svg class="ic" aria-hidden="true"><use href="#ic-eq"/></svg><b>X-Agents</b>Agentes de IA para atender</div>
     </div>
   </div>
-  <div class="legenda"><span><i class="cid"></i>Cidadão</span><span><i class="srv"></i>Servidor do órgão: precisa de liberação</span><span><i></i>Plataforma: X-VIA e SETDIG</span></div>
+  <div class="legenda"><span class="cid"><svg class="ic"><use href="#ic-cid"/></svg>Cidadão</span><span class="srv"><svg class="ic"><use href="#ic-eq"/></svg>Equipe do órgão: precisa de liberação</span><span><svg class="ic"><use href="#ic-sis"/></svg>Sistema: só a X-VIA e a SETDIG</span></div>
 </section>
 
 <section>
   <div class="faixa">Quem usa o quê</div>
   <h2>Só alguns módulos precisam de <em class="marca">liberação</em></h2>
   <div class="publicos">
-    <div class="publico cid"><h3>Cidadão</h3><p>Cria a própria conta no SmartPass. Ninguém precisa liberar.</p><div class="pilulas"><i>Portal</i><i>Minha Área</i><i>Serviços</i></div></div>
-    <div class="publico srv"><span class="selo">Precisa de liberação</span><h3>Servidor do órgão</h3><p>Pede o acesso. A SETDIG libera o módulo e o perfil.</p><div class="pilulas"><i>CMS</i><i>X-Forms</i><i>X-Flows</i><i>X-Agents</i><i>Orquestrador</i><i>Design System</i></div></div>
-    <div class="publico"><h3>Plataforma</h3><p>Só a X-VIA e a SETDIG mexem.</p><div class="pilulas"><i>SmartPass</i><i>Servidor Seguro</i><i>Integrações</i></div></div>
+    <div class="publico cid"><svg class="ic"><use href="#ic-cid"/></svg><h3>Cidadão</h3><p>Cria a própria conta no SmartPass. Ninguém precisa liberar.</p><div class="pilulas"><i>Portal</i><i>Minha Área</i><i>Serviços</i></div></div>
+    <div class="publico srv"><svg class="ic"><use href="#ic-eq"/></svg><span class="selo">Precisa de liberação</span><h3>Equipe do órgão</h3><p>Pede o acesso. A SETDIG libera o módulo e o perfil.</p><div class="pilulas"><i>CMS</i><i>X-Forms</i><i>X-Flows</i><i>X-Agents</i><i>Orquestrador</i><i>Design System</i></div></div>
+    <div class="publico"><svg class="ic"><use href="#ic-sis"/></svg><h3>Sistema</h3><p>Só a X-VIA e a SETDIG mexem.</p><div class="pilulas"><i>SmartPass</i><i>Servidor Seguro</i><i>Integrações</i></div></div>
   </div>
 </section>
 
@@ -171,22 +182,22 @@
   <h2>Liberar um módulo tem até três passos</h2>
   <div class="camadas">
     <div class="camada orgao"><span class="n">1</span><h3>Habilitar o órgão</h3><small>Uma vez por módulo</small><p>Ex.: criar o projeto da secretaria no X-Flows ou o subgrupo do órgão no GitLab.</p></div>
-    <div class="camada"><span class="n">2</span><h3>Pessoa no SmartPass</h3><small>A cada servidor</small><p>Deixa <b>entrar</b> no módulo. Ex.: grupo <code>xforms-designer/editor</code>.</p></div>
-    <div class="camada"><span class="n">3</span><h3>Pessoa no módulo</h3><small>A cada servidor</small><p>Diz o que ela <b>pode fazer</b> lá dentro. Ex.: Editor no projeto do X-Flows.</p></div>
+    <div class="camada"><span class="n">2</span><h3>Pessoa no SmartPass</h3><small>A cada pessoa</small><p>Deixa <b>entrar</b> no módulo. Ex.: grupo <code>xforms-designer/editor</code>.</p></div>
+    <div class="camada"><span class="n">3</span><h3>Pessoa no módulo</h3><small>A cada pessoa</small><p>Diz o que ela <b>pode fazer</b> lá dentro. Ex.: Editor no projeto do X-Flows.</p></div>
   </div>
   <p class="nota">Só o passo 2 não basta: a pessoa vê o módulo vazio ou "Acesso restrito".</p>
 </section>
 
 <section>
-  <div class="faixa">A jornada do servidor</div>
+  <div class="faixa">A jornada da equipe do órgão</div>
   <h2>Do pedido ao primeiro uso</h2>
   <ol class="passos">
-    <li><b>Pede</b>com nome, CPF, órgão, módulo e perfil<br><small class="srv">Servidor</small></li>
+    <li><b>Pede</b>com nome, CPF, órgão, módulo e perfil<br><small class="srv">Equipe do órgão</small></li>
     <li><b>Conferência</b>módulo, perfil e se o órgão já usa<br><small>SETDIG</small></li>
     <li><b>Entra no grupo</b>do módulo, no SmartPass<br><small>SETDIG</small></li>
     <li><b>Recebe o papel</b>dentro do módulo<br><small>SETDIG</small></li>
-    <li><b>Sai e entra</b>de novo no portal e abre o módulo<br><small class="srv">Servidor</small></li>
-    <li class="fim"><b>Trabalha</b>no módulo<br><small class="srv">Servidor</small></li>
+    <li><b>Sai e entra</b>de novo no portal e abre o módulo<br><small class="srv">Equipe do órgão</small></li>
+    <li class="fim"><b>Trabalha</b>no módulo<br><small class="srv">Equipe do órgão</small></li>
   </ol>
   <div class="portas">O pedido chega por <i>e-mail à SGD</i> ou <i>chamado no GLPI</i></div>
   <p class="nota" style="text-align:center">Órgão que ainda não usa o módulo é habilitado uma vez, no passo 2, com a X-VIA.</p>
@@ -218,7 +229,7 @@
   <div class="pedido-final">
     <div class="faixa">Para aprovar</div>
     <p class="frase">Pedido de acesso por <em>e-mail à SGD</em> ou <em>chamado no GLPI</em>.</p>
-    <p>Duas portas de entrada para o mesmo caminho: a SETDIG confere, libera pelo grupo e avisa o servidor.</p>
+    <p>Duas portas de entrada para o mesmo caminho: a SETDIG confere, libera pelo grupo e avisa quem pediu.</p>
     <p class="link">Detalhe: <a href="../../liberacao-modulos/">guia de padrão de serviço › Liberação de módulo</a></p>
   </div>
 </section>
