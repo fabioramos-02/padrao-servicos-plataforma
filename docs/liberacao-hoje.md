@@ -5,17 +5,21 @@ Como cada módulo está hoje e como se libera uma pessoa na prática. As camadas
 
 ## 1. Onde estamos
 
-Legenda: **pronto** = funciona e está descrito · **em parte** = funciona, mas falta algo · **falta** = ainda não
-existe · **não se aplica**.
+Cada módulo é uma linha com três estações: **habilitar o órgão**, **entrar** pelo SmartPass e **receber o perfil**
+dentro do módulo. Estação cheia está pronta; meia funciona, mas falta algo; vazia ainda não existe.
 
-| Módulo | 1. Habilitar o órgão | 2. Entrar (SmartPass) | 3. Perfil no módulo |
-|---|---|---|---|
-| **CMS** | **em parte**: o órgão é escolhido no cadastro da pessoa; quem cadastra órgão novo no CMS ainda não está definido | **em parte**: a permissão vai direto na pessoa, sem grupo | **pronto**: o administrador do CMS dá a função e os órgãos |
-| **X-Forms** | **em parte**: a separação por órgão está em desenvolvimento pela X-VIA | **pronto**: pelo grupo, que já define o perfil | **pronto**: o grupo define Administrador ou Editor |
-| **X-Flows** | **em parte**: o modelo é um projeto por secretaria, mas hoje os órgãos estão em pastas dentro de um projeto só | **em parte**: a permissão vai direto na pessoa, sem grupo | **pronto**: função na plataforma e papel no projeto |
-| **X-Agents** | **falta**: não há órgão; todos ficam no mesmo espaço | **em parte**: a permissão vai direto na pessoa, sem grupo | **pronto**: o administrador dá a função e o grupo de permissões |
-| **Orquestrador** | **em parte**: o padrão é um subgrupo por órgão no GitLab; quem cria e mantém o subgrupo está em definição com a X-VIA | **pronto**: acesso ao GitLab pela carta de serviço | **em parte**: Developer no subgrupo do órgão; a proteção das variáveis e quem aceita o merge estão em definição |
-| **Design System** | **pronto**: o acesso já vem no modelo do Orquestrador | **não se aplica**: coberto pelo GitLab | **não se aplica** |
+<div class="lib lh">
+<div class="lh-legenda"><span class="pronto"><i></i>pronto</span><span class="parte"><i></i>em parte</span><span class="falta"><i></i>falta</span><span class="na"><i></i>não se aplica</span></div>
+<div class="lh-metro" role="table" aria-label="Situação de cada módulo nas três camadas">
+<div class="lh-cab"><span>Módulo</span><span>1. Habilitar o órgão</span><span>2. Entrar (SmartPass)</span><span>3. Perfil no módulo</span></div>
+<div class="lh-linha"><div class="lh-mod">CMS<small>carta de serviço</small></div><div class="lh-est parte" data-camada="1. Órgão"><i></i><em>em parte</em>Quem cadastra órgão novo no CMS: em definição.</div><div class="lh-est parte" data-camada="2. Entrar"><i></i><em>em parte</em>Permissão direto na pessoa, sem grupo.</div><div class="lh-est pronto" data-camada="3. Perfil"><i></i><em>pronto</em>Admin do CMS dá a função e os órgãos.</div></div>
+<div class="lh-linha"><div class="lh-mod">X-Forms<small>formulários</small></div><div class="lh-est parte" data-camada="1. Órgão"><i></i><em>em parte</em>Separação por órgão em desenvolvimento pela X-VIA.</div><div class="lh-est pronto" data-camada="2. Entrar"><i></i><em>pronto</em>Pelo grupo, que já define o perfil.</div><div class="lh-est pronto" data-camada="3. Perfil"><i></i><em>pronto</em>Administrador ou Editor, vindo do grupo.</div></div>
+<div class="lh-linha"><div class="lh-mod">X-Flows<small>fluxos de análise</small></div><div class="lh-est parte" data-camada="1. Órgão"><i></i><em>em parte</em>Modelo: um projeto por secretaria. Hoje: pastas num projeto só.</div><div class="lh-est parte" data-camada="2. Entrar"><i></i><em>em parte</em>Permissão direto na pessoa, sem grupo.</div><div class="lh-est pronto" data-camada="3. Perfil"><i></i><em>pronto</em>Função na plataforma e papel no projeto.</div></div>
+<div class="lh-linha"><div class="lh-mod">X-Agents<small>agentes de IA</small></div><div class="lh-est falta" data-camada="1. Órgão"><i></i><em>falta</em>Não há órgão: todos no mesmo espaço.</div><div class="lh-est parte" data-camada="2. Entrar"><i></i><em>em parte</em>Permissão direto na pessoa, sem grupo.</div><div class="lh-est pronto" data-camada="3. Perfil"><i></i><em>pronto</em>Admin dá a função e o grupo de permissões.</div></div>
+<div class="lh-linha"><div class="lh-mod">Orquestrador<small>serviço com código</small></div><div class="lh-est parte" data-camada="1. Órgão"><i></i><em>em parte</em>Subgrupo por órgão no GitLab; quem cria e mantém: em definição.</div><div class="lh-est pronto" data-camada="2. Entrar"><i></i><em>pronto</em>Acesso ao GitLab pela carta de serviço.</div><div class="lh-est parte" data-camada="3. Perfil"><i></i><em>em parte</em>Developer no subgrupo; proteção das variáveis em definição.</div></div>
+<div class="lh-linha"><div class="lh-mod">Design System<small>componentes</small></div><div class="lh-est pronto" data-camada="1. Órgão"><i></i><em>pronto</em>Já vem no modelo do Orquestrador.</div><div class="lh-est na" data-camada="2. Entrar"><i></i><em>não se aplica</em>Coberto pelo GitLab.</div><div class="lh-est na" data-camada="3. Perfil"><i></i><em>não se aplica</em>—</div></div>
+</div>
+</div>
 
 ### O que falta, em uma linha por módulo
 
@@ -31,39 +35,26 @@ existe · **não se aplica**.
 
 ## 2. Exemplos: como se libera hoje
 
-Em todos os módulos com SmartPass, a pessoa precisa **entrar uma vez** no módulo antes de receber o perfil: é no
-primeiro login que ela aparece na lista do módulo.
+Nos módulos com SmartPass, a pessoa precisa **entrar uma vez** antes de receber o perfil: é no primeiro login que ela
+aparece na lista do módulo. A cor de cada passo mostra quem age:
+
+<p class="lib lh lh-quem lh-fluxo"><span class="sp">SmartPass</span><span class="pes">A pessoa</span><span class="adm">Admin do módulo</span><span class="git">GitLab</span></p>
 
 ### CMS da carta de serviço
 
-1. **SmartPass:** a pessoa recebe a permissão `cms-user`.
-2. **Primeiro login:** ela entra no CMS e cai como **Pendente (SSO)**, sem ver nada.
-3. **Administrador do CMS:** abre o usuário e troca a **Função** (Gerente, Coordenador, Consulta…).
-4. **Órgãos:** para Gerente, Coordenador e Editor de órgão, marca em **Órgãos** onde a pessoa atua.
-5. **Pronto:** a pessoa sai, entra de novo e vê as cartas dos órgãos dela.
+<ol class="lib lh lh-fluxo"><li class="sp" data-quem="SmartPass"><b>Permissão</b><code>cms-user</code></li><li class="pes" data-quem="Pessoa"><b>Primeiro login</b>Cai em Pendente (SSO), sem ver nada</li><li class="adm" data-quem="Admin do módulo"><b>Função</b>Gerente, Coordenador, Consulta…</li><li class="adm" data-quem="Admin do módulo"><b>Órgãos</b>Onde a pessoa atua (Gerente, Coordenador, Editor de órgão)</li><li class="fim" data-quem="Pronto"><b>Sai e entra</b>Vê as cartas dos órgãos dela</li></ol>
 
 ### X-Forms
 
-1. **SmartPass:** a pessoa entra no grupo `/portal/xforms-designer/editor` (ou `/admin`).
-2. **Pronto:** ela sai, entra de novo no portal e abre o X-Forms Designer. O perfil vem do grupo; não há passo dentro
-   do módulo.
+<ol class="lib lh lh-fluxo"><li class="sp" data-quem="SmartPass"><b>Grupo</b><code>/portal/xforms-designer/editor</code> ou <code>/admin</code></li><li class="fim" data-quem="Pronto"><b>Sai e entra</b>Abre o Designer; o perfil vem do grupo</li></ol>
 
 ### X-Flows
 
-1. **SmartPass:** a pessoa recebe a permissão `xflows-user`.
-2. **Primeiro login:** ela entra uma vez no X-Flows e passa a aparecer em **Usuários**.
-3. **Administrador do X-Flows:** ativa a conta e escolhe a função na plataforma (Membro, Operador ou Administrador).
-4. **Projeto:** abre o projeto da secretaria → **Add Members** → e-mail → papel (Viewer, Editor ou Administrador).
-5. **Pronto:** a pessoa vê o projeto. Administrador da plataforma vê todos os projetos.
+<ol class="lib lh lh-fluxo"><li class="sp" data-quem="SmartPass"><b>Permissão</b><code>xflows-user</code></li><li class="pes" data-quem="Pessoa"><b>Primeiro login</b>Passa a aparecer em Usuários</li><li class="adm" data-quem="Admin do módulo"><b>Ativar e função</b>Membro, Operador ou Administrador</li><li class="adm" data-quem="Admin do módulo"><b>Projeto</b>Add Members → papel Viewer, Editor ou Administrador</li><li class="fim" data-quem="Pronto"><b>Pronto</b>Vê o projeto da secretaria</li></ol>
 
 ### X-Agents
 
-1. **SmartPass:** a pessoa recebe a permissão `xagents-user`.
-2. **Primeiro login:** ela entra e vê **"Acesso pendente"**, sem menu.
-3. **Administrador do X-Agents:** em **Usuários**, escolhe a **Função** (User, Admin ou Owner) e o **Grupo de
-   permissões**.
-4. **Grupo:** define o menu e, se quiser, quais agentes, conhecimentos, integrações e competências a pessoa vê.
-5. **Pronto:** a pessoa entra de novo e vê o menu do grupo.
+<ol class="lib lh lh-fluxo"><li class="sp" data-quem="SmartPass"><b>Permissão</b><code>xagents-user</code></li><li class="pes" data-quem="Pessoa"><b>Primeiro login</b>Vê "Acesso pendente", sem menu</li><li class="adm" data-quem="Admin do módulo"><b>Função e grupo</b>User, Admin ou Owner + grupo de permissões</li><li class="fim" data-quem="Pronto"><b>Entra de novo</b>Vê o menu e os recursos do grupo</li></ol>
 
 !!! warning "Sem grupo não há acesso"
     No X-Agents, quem é **User** sem grupo fica em "Acesso pendente". O "Sem grupo (acesso total)" da tela só vale
@@ -71,10 +62,9 @@ primeiro login que ela aparece na lista do módulo.
 
 ### Orquestrador e Design System
 
-1. **GitLab:** a pessoa pede acesso pela carta de serviço "Conceder acesso ao GitLab".
-2. **Subgrupo do órgão:** entra como Developer em `XVIA/orgaos/<sigla>`.
-3. **Pronto:** o Orquestrador usa o login do GitLab, e o Design System já vem no modelo. Detalhes em
-   [Governança](governanca.md).
+<ol class="lib lh lh-fluxo"><li class="git" data-quem="GitLab"><b>Carta de serviço</b>"Conceder acesso ao GitLab"</li><li class="git" data-quem="GitLab"><b>Subgrupo</b>Developer em <code>XVIA/orgaos/&lt;sigla&gt;</code></li><li class="fim" data-quem="Pronto"><b>Pronto</b>Orquestrador entra com o GitLab; DS já vem no modelo</li></ol>
+
+Detalhes em [Governança](governanca.md).
 
 ### Tirar o acesso
 
