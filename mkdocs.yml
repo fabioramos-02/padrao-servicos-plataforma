@@ -69,6 +69,7 @@ nav:
       - Usar com IA: ia.md
   - Governança:
       - Acesso ao GitLab, Orquestrador e Design System: governanca.md
+      - Liberação de módulo: liberacao-modulos.md
       - "Governança em slides": https://fabioramos-02.github.io/padrao-servicos-plataforma/apresentacao/governanca/
   - Homologação com a SETDIG: homologacao.md
   - Sobre o guia:
