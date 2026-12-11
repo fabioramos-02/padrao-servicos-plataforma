@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programas sociais na plataforma de governo digital</title>
+<meta name="description" content="MS Supera e Energia Social na Plataforma de Governo Digital de MS: jornada do cidadão, escopo e próximos passos — SETDIG/SGD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<style>
+  /* Mesmo kit da apresentação de governança (tokens do Design System MS) */
+  @font-face { font-family: "Avenir Next LT Pro"; src: url(../../assets/fonts/AvenirNextLTPro-Medium.otf) format("opentype"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Avenir Next LT Pro"; src: url(../../assets/fonts/AvenirNextLTPro-Demi.otf) format("opentype"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Avenir Next LT Pro"; src: url(../../assets/fonts/AvenirNextLTPro-Bold.otf) format("opentype"); font-weight: 700; font-display: swap; }
+  :root {
+    --ds-font-family-heading: "Avenir Next LT Pro", Arial, sans-serif;
+    --ds-font-family-body: "Open Sans", Arial, sans-serif;
+    --ds-primary: #004f9f; --ds-primary-escuro: #001020; --ds-primary-claro: #e6eef7;
+    --ds-golden: #ffd500; --ds-verde: #007f31; --ds-verde-claro: #e8f4ec;
+    --ds-vermelho: #da1e28; --ds-vermelho-claro: #fdeced;
+    --ds-texto: #1d1d1b; --ds-texto-2: #565654; --ds-borda: #d5d5d5; --ds-fundo: #f9f9f9; --ds-cinza: #8a8a88;
+  }
+  body, .reveal-viewport { background: var(--ds-fundo); font-family: var(--ds-font-family-body); }
+  .reveal-viewport { background-image: radial-gradient(circle at 1px 1px, #dfe5ec 1px, transparent 0); background-size: 24px 24px; }
+  .reveal { font-family: var(--ds-font-family-body); font-size: 30px; color: var(--ds-texto); }
+  .reveal .slides { text-align: left; }
+  .reveal h1, .reveal h2, .reveal h3 { font-family: var(--ds-font-family-heading); color: var(--ds-primary-escuro); letter-spacing: -.01em; }
+  .reveal h1 { font-size: 2.5em; font-weight: 700; line-height: 1.05; margin: 0 0 .5em; }
+  .reveal h2 { font-size: 1.6em; font-weight: 700; line-height: 1.1; margin: 0 0 .7em; }
+  .reveal h3 { font-size: 1.05em; font-weight: 600; margin: 0 0 .3em; }
+  .reveal em.marca { font-style: normal; color: var(--ds-primary); box-shadow: inset 0 -.26em 0 var(--ds-golden); }
+  .reveal code { font-size: .88em; background: var(--ds-primary-claro); color: var(--ds-primary); padding: .05em .3em; border-radius: 6px; }
+  .reveal a { color: var(--ds-primary); }
+
+  .faixa { display: flex; align-items: center; gap: 14px; font: 600 .5em var(--ds-font-family-body); color: var(--ds-texto-2); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1em; }
+  .faixa::before { content: ""; width: 52px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--ds-primary) 0 50%, var(--ds-golden) 50% 75%, var(--ds-verde) 75%); }
+  .lead { color: var(--ds-texto-2); border-left: 6px solid var(--ds-primary); padding-left: 22px; font-size: .85em; line-height: 1.45; }
+  .frase { font: 700 1.9em/1.15 var(--ds-font-family-heading); color: var(--ds-primary-escuro); }
+  .nota { margin-top: 22px; font-size: .6em; color: var(--ds-texto-2); }
+  .nota b { color: var(--ds-primary); }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .cartao { background: #fff; border: 1px solid var(--ds-borda); border-left: 10px solid var(--ds-primary); border-radius: 12px; padding: 24px 28px; font-size: .74em; line-height: 1.4; box-shadow: 0 2px 4px rgba(29,29,27,.06); }
+  .cartao.ruim { border-left-color: var(--ds-vermelho); background: var(--ds-vermelho-claro); }
+  .cartao.bom { border-left-color: var(--ds-verde); background: var(--ds-verde-claro); }
+
+  /* Mapa dos módulos: uma linha por camada */
+  .mapa { display: grid; gap: 12px; }
+  .linha { display: grid; grid-template-columns: 220px repeat(4, 1fr); gap: 12px; align-items: stretch; }
+  .linha h3 { font-size: .58em; margin: 0; align-self: center; color: var(--ds-texto-2); font-family: var(--ds-font-family-body); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .mod { background: #fff; border: 1px solid var(--ds-borda); border-top: 7px solid var(--ds-cinza); border-radius: 10px; padding: 10px 14px; font-size: .45em; line-height: 1.3; color: var(--ds-texto-2); box-shadow: 0 2px 4px rgba(29,29,27,.05); }
+  .mod { position: relative; padding-right: 48px; }
+  .mod .ic { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; color: var(--ds-cinza); }
+  .mod.srv .ic { color: var(--ds-primary); } .mod.cid .ic { color: var(--ds-verde); }
+  .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mod b { display: block; font: 700 1.45em var(--ds-font-family-heading); color: var(--ds-primary-escuro); }
+  .mod.srv { border-top-color: var(--ds-primary); }
+  .mod.cid { border-top-color: var(--ds-verde); }
+  .legenda { display: flex; gap: 26px; margin-top: 16px; font-size: .45em; color: var(--ds-texto-2); }
+  .legenda span { display: inline-flex; align-items: center; gap: 8px; color: var(--ds-cinza); font-weight: 700; }
+  .legenda span.srv { color: var(--ds-primary); } .legenda span.cid { color: var(--ds-verde); }
+  .legenda .ic { width: 28px; height: 28px; }
+
+  /* Quem usa o quê */
+  .publicos { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 22px; }
+  .publico { background: #fff; border: 1px solid var(--ds-borda); border-radius: 16px; padding: 26px 26px 20px; box-shadow: 0 8px 16px rgba(0,16,32,.06); }
+  .publico h3 { font-size: 1.1em; }
+  .publico .ic { width: 64px; height: 64px; color: var(--ds-cinza); margin-bottom: 8px; display: block; }
+  .publico.srv .ic { color: var(--ds-primary); } .publico.cid .ic { color: var(--ds-verde); }
+  .publico p { font-size: .55em; color: var(--ds-texto-2); margin: 0 0 14px; line-height: 1.35; }
+  .publico .pilulas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .publico .pilulas i { font: 700 .5em var(--ds-font-family-body); font-style: normal; padding: 5px 14px; border-radius: 99px; background: #eee; color: var(--ds-texto-2); }
+  .publico.srv { border: 3px solid var(--ds-primary); }
+  .publico.srv .pilulas i { background: var(--ds-primary); color: #fff; }
+  .publico.srv .selo { display: inline-block; margin-bottom: 10px; font: 700 .45em var(--ds-font-family-body); background: var(--ds-golden); color: var(--ds-primary-escuro); padding: 3px 12px; border-radius: 99px; }
+  .publico.cid .pilulas i { background: var(--ds-verde-claro); color: var(--ds-verde); }
+
+  /* Três camadas */
+  .camadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .camada { background: #fff; border: 1px solid var(--ds-borda); border-top: 10px solid var(--ds-primary); border-radius: 14px; padding: 26px 26px 22px; font-size: .68em; line-height: 1.4; box-shadow: 0 8px 16px rgba(0,16,32,.06); }
+  .camada .n { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 5px solid var(--ds-primary); font: 700 1.6em var(--ds-font-family-heading); color: var(--ds-primary); margin-bottom: 14px; }
+  .camada h3 { font-size: 1.35em; }
+  .camada small { display: inline-block; margin: 6px 0 12px; font-weight: 700; color: var(--ds-primary); background: var(--ds-primary-claro); padding: 3px 12px; border-radius: 99px; font-size: .9em; }
+  .camada.orgao { border-top-color: var(--ds-golden); }
+  .camada.orgao .n { border-color: var(--ds-golden); background: var(--ds-primary-escuro); color: var(--ds-golden); }
+  .camada.orgao small { background: var(--ds-golden); color: var(--ds-primary-escuro); }
+  .camada p { margin: 0; color: var(--ds-texto-2); }
+
+  /* Jornada */
+  .passos { list-style: none; margin: 0 !important; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; counter-reset: p; position: relative; }
+  .passos::before { content: ""; position: absolute; top: 40px; left: 8%; right: 8%; height: 4px; background: var(--ds-primary); }
+  .passos li { position: relative; text-align: center; counter-increment: p; margin: 0; font-size: .6em; line-height: 1.35; }
+  .passos li::before { content: counter(p); display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; border: 5px solid var(--ds-primary); background: #fff; font: 700 1.9em var(--ds-font-family-heading); color: var(--ds-primary); position: relative; }
+  .passos li b { display: block; font: 700 1.25em var(--ds-font-family-heading); color: var(--ds-primary-escuro); margin-bottom: 6px; }
+  .passos li.fim::before { border-color: var(--ds-golden); background: var(--ds-primary-escuro); color: var(--ds-golden); }
+  .passos li small { display: inline-block; margin-top: 10px; font-size: .9em; font-weight: 700; color: var(--ds-primary); background: var(--ds-primary-claro); padding: 3px 12px; border-radius: 99px; }
+  .passos li small.srv { background: var(--ds-golden); color: var(--ds-primary-escuro); }
+  .portas { display: flex; justify-content: center; gap: 14px; margin-top: 30px; font-size: .55em; color: var(--ds-texto-2); align-items: center; }
+  .portas i { font-style: normal; font-weight: 700; color: var(--ds-primary); background: #fff; border: 2px solid var(--ds-primary); padding: 5px 18px; border-radius: 99px; }
+
+  table.quem { width: 100%; border-collapse: collapse; font-size: .62em; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(29,29,27,.06); }
+  table.quem th, table.quem td { padding: 15px 22px; border-bottom: 1px solid var(--ds-borda); text-align: left; vertical-align: top; }
+  table.quem th { background: var(--ds-primary); color: #fff; font: 600 .8em var(--ds-font-family-heading); letter-spacing: .04em; text-transform: uppercase; }
+  table.quem td:first-child { font-weight: 700; color: var(--ds-primary-escuro); white-space: nowrap; }
+  table.quem td small { color: var(--ds-texto-2); }
+
+  .pedido-final { background: var(--ds-primary); border-radius: 20px; padding: 56px 64px; box-shadow: 0 16px 32px rgba(0,79,159,.25); }
+  .pedido-final .faixa { color: #cfe0f3; }
+  .pedido-final .frase { color: #fff; font-size: 1.6em; }
+  .pedido-final .frase em { font-style: normal; box-shadow: inset 0 -.26em 0 rgba(255,213,0,.75); }
+  .pedido-final p { color: #fff; font-size: .66em; margin-top: 1em; line-height: 1.45; }
+  .pedido-final p.link { font-size: .58em; }
+  .pedido-final p.link a { color: #fff; text-decoration: underline; }
+
+  .camada .faz { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--ds-borda); font-size: .85em; color: var(--ds-texto-2); }
+  .camada .faz b { color: var(--ds-primary-escuro); }
+
+  /* Como pedir */
+  .pedir { display: grid; grid-template-columns: 1.05fr 1fr; gap: 34px; align-items: start; }
+  .canal { background: #fff; border: 3px solid var(--ds-primary); border-radius: 16px; padding: 26px 30px; box-shadow: 0 8px 16px rgba(0,16,32,.06); }
+  .canal h3 { font-size: .8em; }
+  .canal .mail { display: block; font: 700 .82em var(--ds-font-family-heading); color: var(--ds-primary); margin: 6px 0 16px; word-break: break-all; }
+  .canal p { font-size: .55em; color: var(--ds-texto-2); margin: 0 0 10px; line-height: 1.4; }
+  .canal .ou { display: inline-block; font: 700 .5em var(--ds-font-family-body); background: var(--ds-primary-claro); color: var(--ds-primary); padding: 3px 12px; border-radius: 99px; margin: 4px 0 10px; }
+  .checklist { list-style: none; margin: 0 !important; padding: 0; font-size: .6em; }
+  .checklist li { position: relative; padding: 10px 0 10px 44px; border-bottom: 1px solid var(--ds-borda); }
+  .checklist li::before { content: ""; position: absolute; left: 6px; top: 12px; width: 22px; height: 22px; border-radius: 6px; border: 3px solid var(--ds-verde); background: var(--ds-verde-claro); }
+  .checklist li.chefe::before { border-color: var(--ds-golden); background: #fff7cc; }
+  .checklist li b { color: var(--ds-primary-escuro); }
+
+  /* Perfis do CMS */
+  .grupo-perfis { display: grid; grid-template-columns: 200px repeat(3, 1fr); gap: 14px; align-items: stretch; margin-bottom: 14px; }
+  .grupo-perfis h3 { font-size: .5em; margin: 0; align-self: center; color: var(--ds-texto-2); font-family: var(--ds-font-family-body); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .grupo-perfis h3 span { display: block; text-transform: none; letter-spacing: 0; font-weight: 600; margin-top: 4px; }
+  .perfil { background: #fff; border: 1px solid var(--ds-borda); border-top: 8px solid var(--ds-primary); border-radius: 12px; padding: 16px 20px; font-size: .5em; line-height: 1.38; color: var(--ds-texto-2); box-shadow: 0 2px 4px rgba(29,29,27,.05); }
+  .perfil b { display: block; font: 700 1.4em var(--ds-font-family-heading); color: var(--ds-primary-escuro); margin-bottom: 4px; }
+  .perfil.central { border-top-color: var(--ds-cinza); }
+  .perfil.ler { border-top-color: var(--ds-verde); }
+  .perfil .tag { display: inline-block; margin-top: 8px; font-weight: 700; font-size: .9em; padding: 2px 10px; border-radius: 99px; background: var(--ds-primary-claro); color: var(--ds-primary); }
+
+  /* Perfis dos outros módulos: entrar x poder fazer */
+  table.quem td small.cam { display: inline-block; font-weight: 700; color: var(--ds-primary); background: var(--ds-primary-claro); padding: 1px 10px; border-radius: 99px; margin-bottom: 4px; }
+  table.quem th small { display: block; font: 400 .9em var(--ds-font-family-body); text-transform: none; letter-spacing: 0; opacity: .85; }
+
+  .rodape { position: fixed; bottom: 14px; left: 24px; font: 13px var(--ds-font-family-body); color: var(--ds-texto-2); z-index: 30; }
+  /* Quadro do escopo, preenchido na reunião */
+  table.quem td.vazio { color: var(--ds-cinza); font-style: italic; }
+  table.quem td .op { display: inline-block; font-weight: 700; font-size: .85em; padding: 2px 10px; border-radius: 99px; border: 2px dashed var(--ds-borda); color: var(--ds-cinza); margin: 2px 4px 2px 0; }
+  .pauta { list-style: none; margin: 0 !important; padding: 0; display: grid; gap: 18px; counter-reset: q; }
+  .pauta li { counter-increment: q; display: grid; grid-template-columns: 72px 1fr; gap: 20px; align-items: center; background: #fff; border: 1px solid var(--ds-borda); border-radius: 14px; padding: 18px 24px; font-size: .66em; line-height: 1.4; box-shadow: 0 2px 4px rgba(29,29,27,.06); }
+  .pauta li::before { content: counter(q); display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; border: 5px solid var(--ds-primary); font: 700 1.5em var(--ds-font-family-heading); color: var(--ds-primary); }
+  .pauta li b { display: block; font: 700 1.2em var(--ds-font-family-heading); color: var(--ds-primary-escuro); }
+  .pauta li small { color: var(--ds-texto-2); }
+  .ordem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-cid" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="ic-eq" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M15.8 14.1c3.2-.3 5.7 1.8 5.7 5.4"/></symbol>
+  <symbol id="ic-sis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+</svg>
+<div class="reveal">
+<div class="slides">
+
+<section>
+  <div class="faixa">SETDIG · Superintendência de Governo Digital · SEAD</div>
+  <h1>Programas sociais na<br><em class="marca">plataforma</em> de governo digital</h1>
+  <p class="lead">MS Supera e Energia Social: como funcionam hoje,<br>o que a plataforma oferece e o que vem primeiro.</p>
+</section>
+
+<section>
+  <div class="faixa">Pauta</div>
+  <h2>Três partes, um resultado</h2>
+  <ol class="pauta">
+    <li><span><b>Como o programa funciona hoje</b><small>MS Supera e Energia Social, pela equipe de cada programa</small></span></li>
+    <li><span><b>O que a plataforma oferece</b><small>Do botão "Iniciar" na carta ao acompanhamento na Minha Área</small></span></li>
+    <li><span><b>Escopo e próximos passos</b><small>O que vai para a plataforma, o que fica no sistema da SEAD e por onde começar</small></span></li>
+  </ol>
+</section>
+
+<section>
+  <div class="faixa">A plataforma</div>
+  <h2>As peças que um serviço usa</h2>
+  <div class="mapa" role="img" aria-label="Peças da plataforma usadas por um serviço: Portal, Minha Área, CMS, SmartPass, X-Forms, X-Flows, Orquestrador e Integrações.">
+    <div class="linha"><h3>Cidadão</h3>
+      <div class="mod cid"><svg class="ic" aria-hidden="true"><use href="#ic-cid"/></svg><b>Portal</b>Porta única dos serviços</div>
+      <div class="mod cid"><svg class="ic" aria-hidden="true"><use href="#ic-cid"/></svg><b>Minha Área</b>Acompanha as solicitações</div>
+      <div class="mod srv"><svg class="ic" aria-hidden="true"><use href="#ic-eq"/></svg><b>CMS</b>Carta de serviço com "Iniciar"</div>
+    </div>
+    <div class="linha"><h3>Login único</h3>
+      <div class="mod"><svg class="ic" aria-hidden="true"><use href="#ic-sis"/></svg><b>SmartPass</b>Uma conta para todos os serviços</div>
+    </div>
+    <div class="linha"><h3>Pedido</h3>
+      <div class="mod srv"><svg class="ic" aria-hidden="true"><use href="#ic-eq"/></svg><b>X-Forms</b>Formulário sem programar</div>
+      <div class="mod srv"><svg class="ic" aria-hidden="true"><use href="#ic-eq"/></svg><b>X-Flows</b>Envia o pedido ao órgão</div>
+      <div class="mod srv"><svg class="ic" aria-hidden="true"><use href="#ic-eq"/></svg><b>Orquestrador</b>Serviço com regra própria</div>
+    </div>
+    <div class="linha"><h3>Dados</h3>
+      <div class="mod"><svg class="ic" aria-hidden="true"><use href="#ic-sis"/></svg><b>Integrações</b>Sistemas e bases do Estado e da União</div>
+    </div>
+  </div>
+  <p class="nota">O sistema da SEAD continua sendo onde a equipe <b>analisa e decide</b>. A plataforma é a porta do cidadão.</p>
+</section>
+
+<section>
+  <div class="faixa">A jornada do cidadão</div>
+  <h2>Do "Iniciar" ao acompanhamento</h2>
+  <ol class="passos">
+    <li><b>Encontra</b>a carta do serviço e clica em "Iniciar"<br><small>Portal</small></li>
+    <li><b>Entra</b>com a conta única<br><small>SmartPass</small></li>
+    <li><b>Pede</b>no formulário ou no serviço com regra própria<br><small>X-Forms · Orquestrador</small></li>
+    <li><b>Órgão analisa</b>no sistema dele, que recebe o pedido por API<br><small class="srv">SEAD</small></li>
+    <li><b>Status volta</b>do sistema do órgão para a plataforma<br><small>API</small></li>
+    <li class="fim"><b>Acompanha</b>em "Serviços em andamento"<br><small>Minha Área</small></li>
+  </ol>
+  <p class="nota" style="text-align:center">O status aparece <b>como o sistema do órgão devolve</b>: cada programa mantém as etapas dele.</p>
+</section>
+
+<section>
+  <div class="faixa">Exemplo · e-Carteiras</div>
+  <h2>Começar pelo que já existe</h2>
+  <div class="ordem">
+    <div class="camada"><span class="n">1</span><h3>Carteirinhas</h3><small>Consulta por CPF</small><p>A API que já existe devolve a carteira pronta. O portal só exibe.</p></div>
+    <div class="camada"><span class="n">2</span><h3>Status</h3><small>Acompanhamento</small><p>Nova API, com login, para o cidadão ver o andamento na Minha Área.</p></div>
+    <div class="camada orgao"><span class="n">3</span><h3>Formulário</h3><small>Pedido</small><p>Entrada pela plataforma, análise no sistema do órgão. O fluxo atual segue até lá.</p></div>
+  </div>
+  <p class="nota">Combinado com a equipe do e-Carteiras em 10/12/2026. A mesma lógica serve de partida para os dois programas.</p>
+</section>
+
+<section>
+  <div class="faixa">Escopo · preencher juntos</div>
+  <h2>Vai para a plataforma ou fica na SEAD?</h2>
+  <table class="quem">
+    <tr><th>Etapa</th><th>MS Supera</th><th>Energia Social</th></tr>
+    <tr><td>Carta de serviço</td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td></tr>
+    <tr><td>Pedido do cidadão</td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td></tr>
+    <tr><td>Conferência de requisitos<br><small>renda, CadÚnico, residência</small></td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td></tr>
+    <tr><td>Análise e seleção</td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td></tr>
+    <tr><td>Correção ou recurso</td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td></tr>
+    <tr><td>Acompanhamento</td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td><td><span class="op">Plataforma</span><span class="op">SEAD</span></td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="pedido-final">
+    <div class="faixa">Próximos passos</div>
+    <p class="frase">O que fazemos <em>primeiro</em> em cada programa?</p>
+    <p>MS Supera: ____________________________________________<br>
+       Energia Social: _________________________________________<br>
+       Quem faz e até quando: ___________________________________</p>
+    <p class="link">Como pedir um serviço: <a href="../../pedido/">Pedido</a> · <a href="../../orquestrador/">Orquestrador</a> · <a href="../../xforms/">X-Forms</a></p>
+  </div>
+</section>
+
+</div>
+</div>
+<div class="rodape">SETDIG · SGD · dezembro de 2026</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({ hash: true, slideNumber: "c/t", transition: "slide", width: 1280, height: 760, margin: 0.05 });
+</script>
+</body>
+</html>
