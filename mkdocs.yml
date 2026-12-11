@@ -68,6 +68,7 @@ nav:
       - X-Forms: xforms.md
       - Orquestrador: orquestrador.md
       - Usar com IA: ia.md
+      - "Programas sociais na plataforma (slides)": https://fabioramos-02.github.io/padrao-servicos-plataforma/apresentacao/programas-sead/
   - Governança:
       - Acesso ao GitLab, Orquestrador e Design System: governanca.md
       - Liberação de módulo: liberacao-modulos.md
